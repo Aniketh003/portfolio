@@ -1,4 +1,4 @@
-import { Mail } from "lucide-react";
+import { Download, Mail } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
 function LinkedInIcon() {
@@ -43,12 +43,16 @@ function XIcon() {
 interface SocialLinksProps {
   showEmail?: boolean;
   showTwitter?: boolean;
+  showResume?: boolean;
 }
 
 export function SocialLinks({
   showEmail = true,
   showTwitter = true,
+  showResume = false,
 }: SocialLinksProps) {
+  const isExternalResume = siteConfig.resume.href.startsWith("http");
+
   return (
     <ul className="flex flex-wrap items-center gap-x-6 gap-y-3">
       {showTwitter && (
@@ -94,6 +98,21 @@ export function SocialLinks({
           >
             <Mail className="h-[14px] w-[14px]" strokeWidth={1.6} aria-hidden="true" />
             <span>Email</span>
+          </a>
+        </li>
+      )}
+      {showResume && (
+        <li>
+          <a
+            href={siteConfig.resume.href}
+            download={isExternalResume ? undefined : siteConfig.resume.downloadName}
+            target={isExternalResume ? "_blank" : undefined}
+            rel={isExternalResume ? "noopener noreferrer" : undefined}
+            data-cursor-label="DOWNLOAD"
+            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.15em] text-[var(--accent)] transition-colors duration-150 hover:text-[var(--accent-hover)]"
+          >
+            <Download className="h-[14px] w-[14px]" strokeWidth={1.6} aria-hidden="true" />
+            <span>{siteConfig.resume.shortLabel}</span>
           </a>
         </li>
       )}

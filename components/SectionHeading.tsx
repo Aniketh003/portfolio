@@ -17,7 +17,7 @@ export function SectionHeading({
   actionHref,
 }: SectionHeadingProps) {
   return (
-    <div className="mb-10 flex flex-col gap-4 border-b border-[var(--border)] pb-6 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mb-7 flex flex-col gap-4 border-b border-[var(--border)] pb-5 sm:flex-row sm:items-end sm:justify-between">
       <div className="max-w-xl">
         {index && (
           <span className="mb-2 block font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-tertiary)]">

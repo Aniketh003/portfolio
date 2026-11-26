@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Download, Mail } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { getFeaturedProjects } from "@/lib/projects";
 import { experienceData } from "@/data/experience";
@@ -15,13 +15,12 @@ import { InterestVignette } from "@/components/InterestVignette";
 
 export default function HomePage() {
   const featuredProjects = getFeaturedProjects();
-  const isExternalResume = siteConfig.resume.href.startsWith("http");
 
   return (
     <div className="mx-auto max-w-[1220px] px-5 sm:px-6 lg:px-8">
       {/* Section 01 — Hero */}
-      <section className="fade-in pb-24 pt-14 sm:pb-32 sm:pt-24">
-        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.35fr_0.65fr] lg:gap-20">
+      <section className="fade-in pb-14 pt-12 sm:pb-20 sm:pt-16">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.35fr_0.65fr] lg:gap-20">
           <div>
             <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-tertiary)]">
               Curious by default · Builder by choice · Engineer by profession
@@ -31,8 +30,8 @@ export default function HomePage() {
               Building things at the intersection of software, systems &amp; curiosity.
             </h1>
 
-            <p className="mt-7 max-w-[62ch] text-[1.0625rem] leading-[1.75] text-[var(--text-secondary)]">
-              I&apos;m Dathrao, a Software Engineer at{" "}
+            <p className="mt-6 max-w-[56ch] text-[1.0625rem] leading-[1.7] text-[var(--text-secondary)]">
+              I&apos;m Aniketh, a Software Engineer at{" "}
               <a
                 href="https://cdkglobal.com"
                 target="_blank"
@@ -40,20 +39,20 @@ export default function HomePage() {
                 className="editorial-link"
               >
                 CDK Global
-              </a>{" "}
-              who enjoys understanding how things work and turning ideas into useful products. I work across full-stack development, backend systems, and AI-powered applications — constantly exploring new ways to build better software.
+              </a>
+              . I build full-stack products, backend systems, and AI-powered applications.
             </p>
 
-            <p className="mt-4 max-w-[62ch] text-[1.0625rem] leading-[1.75] text-[var(--text-secondary)]">
-              You can browse my{" "}
+            <p className="mt-3 max-w-[56ch] text-[1.0625rem] leading-[1.7] text-[var(--text-secondary)]">
+              Explore my{" "}
               <Link href="/projects" className="editorial-link">
                 Projects
               </Link>
-              , read more{" "}
+              , learn more{" "}
               <Link href="/about" className="editorial-link">
                 About
               </Link>{" "}
-              how I think and work, or explore my code on{" "}
+              me, or find me on{" "}
               <a
                 href={siteConfig.socials.github}
                 target="_blank"
@@ -65,33 +64,19 @@ export default function HomePage() {
               .
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-6">
-              <a
-                href={siteConfig.resume.href}
-                download={isExternalResume ? undefined : siteConfig.resume.downloadName}
-                target={isExternalResume ? "_blank" : undefined}
-                rel={isExternalResume ? "noopener noreferrer" : undefined}
-                data-cursor-label="DOWNLOAD"
-                className="group inline-flex items-center gap-2.5 border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--text-primary)] transition-colors duration-200 hover:border-[var(--accent)] hover:text-[var(--accent)]"
-              >
-                <Download className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
-                <span>{siteConfig.resume.label}</span>
-              </a>
-            </div>
-
             <div className="mt-7">
-              <SocialLinks />
+              <SocialLinks showResume />
             </div>
           </div>
 
-          <div className="flex justify-center lg:justify-end">
+          <div className="hidden lg:flex lg:justify-end">
             <PolaroidCard />
           </div>
         </div>
       </section>
 
       {/* Section 02 — Selected Projects */}
-      <section id="projects" className="py-20 sm:py-24">
+      <section id="projects" className="py-12 sm:py-16">
         <SectionHeading
           index="01 / Selected Projects"
           title="Things I've built."
@@ -108,7 +93,7 @@ export default function HomePage() {
       </section>
 
       {/* Section 03 — Experience */}
-      <section id="experience" className="scroll-mt-24 py-20 sm:py-24">
+      <section id="experience" className="scroll-mt-20 py-12 sm:py-16">
         <SectionHeading
           index="02 / Experience"
           title="Where I've been building."
@@ -118,7 +103,7 @@ export default function HomePage() {
       </section>
 
       {/* Section 04 — Technical Interests */}
-      <section id="skills" className="py-20 sm:py-24">
+      <section id="skills" className="py-12 sm:py-16">
         <SectionHeading
           index="03 / Technical Interests"
           title="What I work with."
@@ -133,7 +118,7 @@ export default function HomePage() {
       </section>
 
       {/* Section 05 — Beyond the Code */}
-      <section id="beyond" className="py-20 sm:py-24">
+      <section id="beyond" className="py-12 sm:py-16">
         <SectionHeading
           index="04 / Beyond the Code"
           title="Life outside the terminal."
@@ -165,7 +150,7 @@ export default function HomePage() {
       </section>
 
       {/* Section 06 — Contact */}
-      <section id="contact" className="border-t border-[var(--border)] py-20 sm:py-28">
+      <section id="contact" className="border-t border-[var(--border)] py-14 sm:py-16">
         <div className="max-w-2xl">
           <span className="mb-3 block font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-tertiary)]">
             05 / Contact

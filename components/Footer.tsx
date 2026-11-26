@@ -7,8 +7,8 @@ export function Footer() {
   const isExternalResume = siteConfig.resume.href.startsWith("http");
 
   return (
-    <footer className="mt-24 border-t border-[var(--border)]">
-      <div className="mx-auto flex max-w-[1220px] flex-col items-start justify-between gap-4 px-5 py-10 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+    <footer className="mt-10 border-t border-[var(--border)]">
+      <div className="mx-auto flex max-w-[1220px] flex-col items-start justify-between gap-4 px-5 py-8 sm:flex-row sm:items-center sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-secondary)]">
           <span>© {year} {siteConfig.name}</span>
           <span className="text-[var(--text-tertiary)]" aria-hidden="true">
