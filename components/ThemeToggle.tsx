@@ -123,7 +123,7 @@ export function ThemeToggle() {
     overlay.style.zIndex = "9998";
     overlay.style.pointerEvents = "none";
     overlay.style.backgroundColor =
-      nextTheme === "dark" ? "#141210" : "#F5F2EB";
+      nextTheme === "dark" ? "#141210" : "#F4EFE4";
     overlay.style.willChange = "clip-path, opacity";
     overlay.style.clipPath = `circle(0px at ${x}px ${y}px)`;
 

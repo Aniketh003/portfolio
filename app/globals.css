@@ -3,13 +3,13 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #f5f2eb;
-  --surface: #faf8f4;
-  --surface-hover: #efebe2;
+  --bg: #f4efe4;
+  --surface: #f9f5ec;
+  --surface-hover: #ece5d7;
   --text-primary: #1c1a17;
   --text-secondary: #6e685f;
   --text-tertiary: #8b847a;
-  --border: #e3ddd1;
+  --border: #dfd7c6;
   --accent: #4f6bed;
   --accent-hover: #3b56d9;
   --cursor-ink: #faf8f4;
