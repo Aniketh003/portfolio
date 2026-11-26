@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="840" viewBox="0 0 800 840" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="800" y2="840" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1B18" />
+      <stop offset="100%" stop-color="#13110F" />
+    </linearGradient>
+    <radialGradient id="warmGlow" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#7C92E8" stop-opacity="0.16" />
+      <stop offset="65%" stop-color="#E8E2D6" stop-opacity="0.03" />
+      <stop offset="100%" stop-color="#141210" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#2A2622" stroke-width="0.75" opacity="0.65" />
+    </pattern>
+  </defs>
+
+  <rect width="800" height="840" fill="url(#bgGrad)" />
+  <rect width="800" height="840" fill="url(#grid)" />
+  <rect width="800" height="840" fill="url(#warmGlow)" />
+
+  <!-- Subtle topographic contour curves -->
+  <g stroke="#9C9589" stroke-opacity="0.14" stroke-width="1.2" fill="none">
+    <path d="M-40 580 C 120 510, 260 640, 440 560 C 610 485, 710 560, 840 515" />
+    <path d="M-40 625 C 140 565, 290 690, 470 605 C 630 530, 720 600, 840 560" />
+    <path d="M-40 670 C 160 615, 320 730, 500 650 C 655 585, 740 645, 840 608" />
+    <path d="M-40 715 C 180 665, 350 770, 530 695 C 680 635, 755 690, 840 655" />
+  </g>
+
+  <!-- Subtle registration crosshairs -->
+  <g stroke="#9C9589" stroke-opacity="0.32" stroke-width="1">
+    <line x1="64" y1="64" x2="88" y2="64" />
+    <line x1="76" y1="52" x2="76" y2="76" />
+    <line x1="712" y1="64" x2="736" y2="64" />
+    <line x1="724" y1="52" x2="724" y2="76" />
+    <line x1="64" y1="776" x2="88" y2="776" />
+    <line x1="76" y1="764" x2="76" y2="788" />
+    <line x1="712" y1="776" x2="736" y2="776" />
+    <line x1="724" y1="764" x2="724" y2="788" />
+  </g>
+
+  <!-- Central editorial frame & monogram -->
+  <circle cx="400" cy="370" r="142" stroke="#2A2622" stroke-width="1.5" />
+  <circle cx="400" cy="370" r="118" stroke="#7C92E8" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 6" />
+  <circle cx="400" cy="370" r="4" fill="#7C92E8" opacity="0.7" transform="translate(0 -118)" />
+
+  <text
+    x="400"
+    y="394"
+    text-anchor="middle"
+    fill="#E8E2D6"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="88"
+    font-weight="400"
+    letter-spacing="-2"
+  >DB</text>
+
+  <!-- Coordinate metadata -->
+  <text
+    x="400"
+    y="565"
+    text-anchor="middle"
+    fill="#9C9589"
+    font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+    font-size="16"
+    letter-spacing="4"
+  >17.3850° N · 78.4867° E</text>
+
+  <text
+    x="400"
+    y="596"
+    text-anchor="middle"
+    fill="#767066"
+    font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+    font-size="13"
+    letter-spacing="3"
+  >PORTRAIT PLACEHOLDER · PUBLIC/IMAGES</text>
+</svg>

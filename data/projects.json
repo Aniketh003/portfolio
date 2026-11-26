@@ -1,0 +1,215 @@
+[
+  {
+    "slug": "tripper-dash",
+    "title": "Tripper Dash",
+    "tagline": "A native iOS motorcycle companion and instrument hub communicating directly with Royal Enfield TFT & BLE hardware.",
+    "summary": "Built in Swift and SwiftUI for Royal Enfield motorcycles — centered on the Guerrilla 450 — combining an OLED cockpit, custom 526×300 H.264 TFT video projection, reverse-engineered UDP/BLE hardware protocols, ride telemetry, and garage management.",
+    "date": "2026",
+    "featured": true,
+    "tags": [
+      "Swift",
+      "SwiftUI",
+      "CoreLocation",
+      "CoreBluetooth",
+      "VideoToolbox",
+      "MapKit",
+      "UDP / K1G"
+    ],
+    "githubUrl": "https://github.com/Aniketh003/tripper-dash",
+    "liveUrl": null,
+    "coverImage": "/images/projects/tripper-dash-cover.svg",
+    "coverCaption": "System schematic: iOS cockpit and projection pipeline communicating with the Royal Enfield 526×300 TFT dome over UDP and the Tripper Pod over BLE.",
+    "gallery": [],
+    "overview": "Tripper Dash began as a personal itch: my Royal Enfield Guerrilla 450 has a capable round TFT display built into the cockpit, yet the stock companion app felt closed, battery-hungry, and disconnected from how I actually ride and maintain the bike. Ported from OpenDash and expanded in native Swift and SwiftUI (iOS 17+), Tripper Dash replaces that black box with an open, responsive instrument hub — connecting directly to the motorcycle's Wi-Fi Access Point over BSD UDP sockets (or via CoreBluetooth to 350cc Tripper Pods) while giving the rider a clean OLED phone cockpit, MapKit turn-by-turn navigation, ride recording, and a multi-bike maintenance log.",
+    "problem": "Motorcycle companion apps typically break in the subtle places that matter on a real ride: iOS suspends background sockets when you lock your phone or switch to Spotify, GPS noise inflates odometer readings while idling at red lights, and stock navigation overlays leave no room to customize what sits on the motorcycle's cluster. On the hardware side, talking to the Royal Enfield TFT requires speaking its binary K1G protocol, completing an RSA-1024 + AES-256-CBC handshake, maintaining a strict 1 Hz heartbeat, and projecting H.264 video framed specifically for the display's circular dome geometry.",
+    "features": [
+      {
+        "title": "K1G Control Plane & Cryptographic Handshake",
+        "description": "Direct BSD UDP communication with the TFT Access Point (192.168.1.1, ports 2000/2002). Implements PKCS#1 DER RSA-1024 key construction via Apple Security to encrypt the SSID + 32-byte AES session key, plus AES-256-CBC caller ID encryption, 1 Hz keep-alive heartbeats, time sync, and handlebar joystick input handling.",
+        "status": "implemented"
+      },
+      {
+        "title": "526×300 TFT Dome H.264 Video Projection",
+        "description": "Renders a custom SwiftUI homescreen, active navigation card, weather, music metadata, and call overlay strictly inside the upper 526×300 circular dome (center 263,263, radius 263) so the bike's native CAN-bus speedometer and gear band remain unobstructed, hardware-encoded via VideoToolbox and streamed as MTU-safe RTP packets over UDP port 5000.",
+        "status": "implemented"
+      },
+      {
+        "title": "CoreBluetooth Tripper Pod Client",
+        "description": "Dedicated BLE central manager targeting the Tripper Pod GATT service (0000fee0 / 0000fee1) to pack turn icon IDs, 16-bit distance, progress ring percentage, and 14-byte street names into compact 20-byte navigation frames.",
+        "status": "implemented"
+      },
+      {
+        "title": "Background Keep-Alive & Adaptive GPS Recording",
+        "description": "Combines a silent AVAudioSession (.mixWithOthers, never ducking riding audio) with CoreLocation background updates and a watchdog timer to survive screen locks. Filters stationary GPS drift (25m accuracy gate, 10m minimum move, 0.8 m/s threshold) and encodes ride routes as polylines.",
+        "status": "implemented"
+      },
+      {
+        "title": "Multi-Bike Garage, Service Logs & Expense CSV Export",
+        "description": "Defaults to Royal Enfield Guerrilla 450 specifications (452 cc Sherpa 450, 11 L tank, 29/33 PSI) with support for multiple vehicle profiles, 5,000 km service intervals, spare parts inventory, categorized expenses, and atomic JSON persistence on a dedicated queue.",
+        "status": "implemented"
+      },
+      {
+        "title": "Local Hardware Protocol Simulator",
+        "description": "Includes a Python mock bike dashboard script (mock_bike_dash.py) to test K1G handshakes, heartbeats, and packet framing against the iOS app from a Mac without sitting beside the motorcycle.",
+        "status": "implemented"
+      },
+      {
+        "title": "Firebase Cloud Sync",
+        "description": "Pre-wired FirebaseManager detects GoogleService-Info.plist configuration and defines auth/sync hooks for Firestore backups (garage, rides, and expenses) once the Firebase Swift Package is linked.",
+        "status": "pre-wired"
+      }
+    ],
+    "architecture": {
+      "summary": "Built on Swift 5.9 and iOS 17's @Observable macro with a central AppState coordinating hardware protocol clients, background location/audio lifecycles, MapKit navigation state, and atomic local JSON persistence.",
+      "layers": [
+        {
+          "name": "Protocol & Crypto Layer (DashProtocol/)",
+          "detail": "TripperDashClient, DashK1GProtocol, and DashAuthCrypto handle framed TLV binary packets, RSA-1024/AES-256-CBC session security, and 1 Hz UDP heartbeats. TripperPodClient isolates CoreBluetooth BLE packet framing."
+        },
+        {
+          "name": "Video Projection Engine (TFTProjectionService)",
+          "detail": "Renders TFTHomescreenCanvas clipped to DashGlassDomeShape (526×300), encodes frames to H.264 Baseline Profile Level 3.0 via VideoToolbox, and chunks RTP payloads under 1380 bytes to prevent Wi-Fi MTU fragmentation."
+        },
+        {
+          "name": "Telemetry & Background Runtime (Core/)",
+          "detail": "LocationTracker, NavigationEngine, PolylineEncoder, BackgroundKeepAliveService, and BatteryOptimizationService keep navigation steps, GPS polylines, media state, and call alerts alive while minimizing stationary drain."
+        },
+        {
+          "name": "Local Persistence & Sync (Data/)",
+          "detail": "VehicleStore and DatabaseService persist vehicles, rides, garage logs, spare parts, and expenses atomically to Documents JSON files, with FirebaseManager pre-wired for Firestore synchronization."
+        }
+      ]
+    },
+    "technicalDecisions": [
+      {
+        "decision": "Direct BSD sockets (Darwin) over high-level abstractions for K1G",
+        "rationale": "The motorcycle TFT expects deterministic UDP framing on ports 2000/2002 with tight control over rolling sequence bytes, broadcast addresses, and non-blocking receive threads.",
+        "tradeoff": "Requires manual socket lifecycle management and careful @unchecked Sendable synchronization across dedicated serial DispatchQueues."
+      },
+      {
+        "decision": "Modeling the exact 526×300 TFT dome geometry in SwiftUI",
+        "rationale": "The physical display sits behind a circular bezel while CAN-bus gauges occupy the bottom region. Clipping the canvas to a 263 px radius dome prevents UI elements from being cut off on the real glass.",
+        "tradeoff": "Tightly constrains layout chord widths near the top status pill, requiring deliberate typography sizing and spacing."
+      },
+      {
+        "decision": "Silent .mixWithOthers audio keep-alive for background stability",
+        "rationale": "If the TFT misses UDP heartbeats for more than 3 seconds when the rider locks their iPhone or switches to Spotify, the dash drops out of navigation mode.",
+        "tradeoff": "Increases responsibility on BatteryOptimizationService to throttle UI renders to 0 FPS when backgrounded and relax GPS polling while stationary."
+      },
+      {
+        "decision": "Atomic JSON files before wiring full Firestore SDK",
+        "rationale": "Rides and maintenance logs must remain fast, offline-first, and inspectable during roadside testing without waiting on network or auth state.",
+        "tradeoff": "Cloud synchronization in FirebaseManager remains a pre-wired integration boundary until SPM dependencies are added."
+      }
+    ],
+    "highlights": [
+      "Reverse-engineered K1G binary TLV packet framing, RSA-1024 session key exchange, and 1 Hz UDP heartbeat loop.",
+      "Hardware-accelerated VideoToolbox H.264 RTP video stream tailored to the 526×300 Royal Enfield TFT upper dome.",
+      "Dual hardware transport supporting both Wi-Fi UDP TFT clusters (450/650 platforms) and 20-byte BLE Tripper Pods (350 platforms).",
+      "Zero-ducking background keep-alive and stationary GPS noise filtering tested alongside a local Python bike simulator."
+    ],
+    "learnings": "Building software that talks to physical vehicle hardware forces a completely different level of precision. A missed heartbeat byte, an oversized RTP packet exceeding Wi-Fi MTU, or iOS suspending a background thread mid-ride immediately shows up on the motorcycle's screen. Working through binary TLV framing, Security framework DER key construction, and real-time VideoToolbox encoding deepened my appreciation for low-level systems constraints — and made riding with software I wrote myself genuinely rewarding."
+  },
+  {
+    "slug": "progress-os",
+    "title": "Progress OS",
+    "tagline": "A local-first personal operating system for structured learning roadmaps, daily execution, journaling, and workout tracking.",
+    "summary": "Built with Next.js 16, TypeScript, Tailwind CSS v4, and Dexie.js (IndexedDB), pairing instant offline-first browser persistence with Zod-validated portable schemas, keyboard-driven navigation, Recharts analytics, and optional MongoDB cloud sync.",
+    "date": "2026",
+    "featured": true,
+    "tags": [
+      "Next.js 16",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "Dexie.js",
+      "Zod",
+      "MongoDB",
+      "NextAuth v5",
+      "Recharts"
+    ],
+    "githubUrl": "https://github.com/Aniketh003/progress-os",
+    "liveUrl": "https://progress-os-eight-blond.vercel.app",
+    "coverImage": "/images/projects/progress-os-cover.svg",
+    "coverCaption": "Architecture overview: local-first Dexie.js IndexedDB persistence and Zod validation with an optional NextAuth v5 + MongoDB synchronization layer.",
+    "gallery": [],
+    "overview": "Most productivity tools fall into one of two traps: generic todo lists that lose sight of multi-month learning goals, or heavy cloud workspaces that feel sluggish for quick daily check-ins. Progress OS was built to feel crisp and immediate — combining multi-week structured roadmaps, a focused 'My Day' backlog, a daily engineering journal, workout planning, and consistency analytics inside a local-first workspace that works before you ever sign in.",
+    "problem": "Following a multi-month technical curriculum (like a 90-day AI Engineering roadmap) requires connecting high-level weekly deliverables down to daily objectives, concrete tasks, commit links, and reflections. Spreadsheets lack daily momentum and analytics, while cloud-only apps introduce latency and friction when you just want to open a tab, log 90 minutes of work, and check off a day.",
+    "features": [
+      {
+        "title": "Local-First IndexedDB Persistence (Dexie.js)",
+        "description": "Stores learningMaps, todos, journalEntries, settings, and workoutPlans directly in IndexedDB via Dexie and useLiveQuery, giving instantaneous reads, writes, and reactive UI updates with zero required login.",
+        "status": "implemented"
+      },
+      {
+        "title": "Multi-Roadmap Hierarchy & Pre-Seeded Tracks",
+        "description": "Organizes curricula into Maps → Weeks → Days → Tasks with objectives, topics, notes, time tracking, and GitHub repository links. Ships with a 13-week, 90-day AI Engineering roadmap and additional seed maps.",
+        "status": "implemented"
+      },
+      {
+        "title": "My Day, Learning Journal & Workout Planner",
+        "description": "Includes a daily priority focus view for standalone and roadmap tasks, a structured reflection journal (what I learned, built, problems encountered, takeaways), and a workout tracker with per-set weight/rep logging and rest day configs.",
+        "status": "implemented"
+      },
+      {
+        "title": "Keyboard-First Command Palette & Analytics",
+        "description": "Global Cmd+K / Ctrl+K search across roadmaps, days, tasks, and journals, 'C' shortcut for quick task capture, plus Recharts 14-day study hours and 30-day consistency heatmaps.",
+        "status": "implemented"
+      },
+      {
+        "title": "Zod Schema Validation & Portable JSON Backups",
+        "description": "Validates imported roadmaps, workout plans, and full database backups with Zod v4 schemas (LearningMapSchema, WorkoutPlanSchema), preserving completed progress during restores.",
+        "status": "implemented"
+      },
+      {
+        "title": "Optional NextAuth v5 + MongoDB Cloud Sync",
+        "description": "Supports optional Google OAuth login via NextAuth v5 (JWT sessions) and bidirectional synchronization between local Dexie storage and MongoDB via /api/sync, /api/maps, and /api/workout, including 7-day soft-delete purging.",
+        "status": "implemented"
+      }
+    ],
+    "architecture": {
+      "summary": "A reactive client-first Next.js 16 App Router architecture where Dexie.js serves as the primary fast store and Next.js Route Handlers bridge optional authenticated MongoDB persistence.",
+      "layers": [
+        {
+          "name": "Local Storage Engine (src/lib/db.ts)",
+          "detail": "ProgressOSDatabase extends Dexie across five versioned IndexedDB tables with seed initialization, soft-delete lifecycle, and legacy URL sanitization."
+        },
+        {
+          "name": "Runtime Validation Boundary (src/lib/schema.ts)",
+          "detail": "Strict Zod schemas (LearningMapSchema, WorkoutPlanSchema, DayTaskSchema) normalize defaults and reject malformed JSON imports or API payloads before persistence."
+        },
+        {
+          "name": "Reactive State & Views (src/context/, src/components/views/)",
+          "detail": "ProgressOSContext combines Dexie live queries with NextAuth session awareness, driving dedicated views for Overview, My Day, Roadmaps, Tasks, Journal, Workout, Activity, and Settings."
+        },
+        {
+          "name": "Optional Cloud Bridge (src/auth.ts, src/lib/mongodb.ts, src/app/api/)",
+          "detail": "Google OAuth via NextAuth v5 and cached MongoClient connection pooling power /api/sync, /api/maps, and /api/workout endpoints when environment credentials are configured."
+        }
+      ]
+    },
+    "technicalDecisions": [
+      {
+        "decision": "Dexie.js (IndexedDB) as the primary source of truth instead of server-first queries",
+        "rationale": "Daily tracking tools live or die on responsiveness. Reading from IndexedDB via useLiveQuery eliminates loading spinners for everyday interactions and works offline out of the box.",
+        "tradeoff": "Requires explicit bidirectional reconciliation in /api/sync and careful stripping of MongoDB _id fields when syncing to the cloud."
+      },
+      {
+        "decision": "JSON-portable roadmaps validated with Zod at the boundary",
+        "rationale": "Treating multi-week roadmaps as structured, schema-validated JSON makes it trivial to author new learning tracks, share backups, and evolve schemas safely over time.",
+        "tradeoff": "Nested week/day/task documents require atomic map updates rather than fine-grained relational joins."
+      },
+      {
+        "decision": "Graceful fallback when MongoDB or OAuth env vars are absent",
+        "rationale": "Anyone cloning the repository should be able to run `npm run dev` immediately without provisioning a database or OAuth app first.",
+        "tradeoff": "Server routes check for database availability and return clean 503/unauthenticated states rather than assuming cloud connectivity."
+      }
+    ],
+    "highlights": [
+      "Zero-friction local-first UX powered by Dexie.js live queries across 5 structured IndexedDB tables.",
+      "Pre-seeded 13-week, 90-day AI Engineering curriculum alongside custom roadmap import/export.",
+      "Optional Google OAuth (NextAuth v5) + MongoDB cloud sync with 7-day soft-delete trash recovery.",
+      "Unified personal workspace combining learning maps, daily tasks, reflection journals, workout tracking, and Recharts analytics."
+    ],
+    "learnings": "Designing a local-first system with an optional cloud sync layer taught me how valuable clear data boundaries are. Enforcing Zod schemas at both import time and API boundaries prevented subtle state corruption, while keeping IndexedDB as the primary read path kept the interface feeling fast regardless of network conditions."
+  }
+]
