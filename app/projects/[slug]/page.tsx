@@ -73,11 +73,11 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   const nextProject = getNextProject(project.slug);
 
   return (
-    <article className="mx-auto max-w-[1220px] px-5 py-14 sm:px-6 sm:py-24 lg:px-8">
-      <div className="fade-in max-w-[780px]">
+    <article className="mx-auto max-w-[1220px] px-5 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <header className="fade-in">
         <BackButton href="/projects" label="Back to projects" />
 
-        <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--text-tertiary)]">
+        <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--text-tertiary)]">
           <span>{project.date}</span>
           <span aria-hidden="true">/</span>
           <span>{project.tags.join(" · ")}</span>
@@ -91,11 +91,11 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           {project.tagline}
         </p>
 
-        <p className="mt-5 text-[1.03125rem] leading-[1.75] text-[var(--text-secondary)]">
+        <p className="mt-4 text-[1.03125rem] leading-[1.75] text-[var(--text-secondary)]">
           {project.summary}
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center gap-6">
+        <div className="mt-7 flex flex-wrap items-center gap-6">
           <a
             href={project.githubUrl}
             target="_blank"
@@ -119,10 +119,10 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             </a>
           )}
         </div>
-      </div>
+      </header>
 
       {/* Large Showcase Visual */}
-      <figure data-cursor="view" className="mt-14">
+      <figure data-cursor="view" className="mt-12">
         <div className="relative aspect-[16/9] w-full overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
           <Image
             src={project.coverImage}
@@ -138,65 +138,87 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         </figcaption>
       </figure>
 
-      {/* Case Study Long-Form Body */}
-      <div className="mt-16 max-w-[780px] space-y-16">
-        {/* The Problem */}
-        <section>
-          <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-tertiary)]">
-            01 / The Problem
-          </h2>
-          <p className="mt-4 text-[1.03125rem] leading-[1.8] text-[var(--text-secondary)]">
+      {/* Case Study Long-Form Body (Full-width aligned 2-column grid) */}
+      <div className="mt-14 divide-y divide-[var(--border)] border-t border-[var(--border)]">
+        {/* 01 / The Problem */}
+        <section className="grid grid-cols-1 gap-6 py-10 md:grid-cols-[260px_1fr] md:gap-12">
+          <div>
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-tertiary)]">
+              01
+            </span>
+            <h2 className="mt-2 font-serif text-[1.625rem] font-normal tracking-[-0.015em] text-[var(--text-primary)]">
+              The Problem
+            </h2>
+          </div>
+          <p className="text-[1.03125rem] leading-[1.8] text-[var(--text-secondary)]">
             {project.problem}
           </p>
         </section>
 
-        {/* The Idea */}
-        <section className="border-t border-[var(--border)] pt-12">
-          <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-tertiary)]">
-            02 / The Idea
-          </h2>
-          <p className="mt-4 text-[1.03125rem] leading-[1.8] text-[var(--text-secondary)]">
+        {/* 02 / The Idea */}
+        <section className="grid grid-cols-1 gap-6 py-10 md:grid-cols-[260px_1fr] md:gap-12">
+          <div>
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-tertiary)]">
+              02
+            </span>
+            <h2 className="mt-2 font-serif text-[1.625rem] font-normal tracking-[-0.015em] text-[var(--text-primary)]">
+              The Idea
+            </h2>
+          </div>
+          <p className="text-[1.03125rem] leading-[1.8] text-[var(--text-secondary)]">
             {project.overview}
           </p>
         </section>
 
-        {/* How It Was Built & Technical Architecture */}
-        <section className="border-t border-[var(--border)] pt-12">
-          <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-tertiary)]">
-            03 / How It Was Built &amp; Technical Architecture
-          </h2>
-          <p className="mt-4 text-[1.03125rem] leading-[1.8] text-[var(--text-secondary)]">
-            {project.architecture.summary}
-          </p>
+        {/* 03 / How It Was Built & Technical Architecture */}
+        <section className="grid grid-cols-1 gap-6 py-10 md:grid-cols-[260px_1fr] md:gap-12">
+          <div>
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-tertiary)]">
+              03
+            </span>
+            <h2 className="mt-2 font-serif text-[1.625rem] font-normal tracking-[-0.015em] text-[var(--text-primary)]">
+              Technical Architecture
+            </h2>
+          </div>
+          <div className="min-w-0">
+            <p className="text-[1.03125rem] leading-[1.8] text-[var(--text-secondary)]">
+              {project.architecture.summary}
+            </p>
 
-          <ProjectDiagram slug={project.slug} />
+            <ProjectDiagram slug={project.slug} />
 
-          <div className="mt-8 divide-y divide-[var(--border)] border-y border-[var(--border)]">
-            {project.architecture.layers.map((layer) => (
-              <div
-                key={layer.name}
-                className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-[240px_1fr] sm:gap-6"
-              >
-                <h3 className="font-mono text-[12px] font-medium tracking-[0.02em] text-[var(--text-primary)]">
-                  {layer.name}
-                </h3>
-                <p className="text-[0.96875rem] leading-[1.7] text-[var(--text-secondary)]">
-                  {layer.detail}
-                </p>
-              </div>
-            ))}
+            <div className="mt-8 divide-y divide-[var(--border)] border-y border-[var(--border)]">
+              {project.architecture.layers.map((layer) => (
+                <div
+                  key={layer.name}
+                  className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-[240px_1fr] sm:gap-6"
+                >
+                  <h3 className="font-mono text-[12px] font-medium tracking-[0.02em] text-[var(--text-primary)]">
+                    {layer.name}
+                  </h3>
+                  <p className="text-[0.96875rem] leading-[1.7] text-[var(--text-secondary)]">
+                    {layer.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* Key Features */}
-        <section className="border-t border-[var(--border)] pt-12">
-          <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-tertiary)]">
-            04 / Key Features
-          </h2>
+        {/* 04 / Key Features */}
+        <section className="grid grid-cols-1 gap-6 py-10 md:grid-cols-[260px_1fr] md:gap-12">
+          <div>
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-tertiary)]">
+              04
+            </span>
+            <h2 className="mt-2 font-serif text-[1.625rem] font-normal tracking-[-0.015em] text-[var(--text-primary)]">
+              Key Features
+            </h2>
+          </div>
 
-          <div className="mt-6 divide-y divide-[var(--border)]">
+          <div className="divide-y divide-[var(--border)]">
             {project.features.map((feature) => (
-              <div key={feature.title} className="py-6 first:pt-2">
+              <div key={feature.title} className="py-6 first:pt-0 last:pb-0">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="font-serif text-[1.3125rem] font-normal text-[var(--text-primary)]">
                     {feature.title}
@@ -215,13 +237,18 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           </div>
         </section>
 
-        {/* Technical Decisions */}
-        <section className="border-t border-[var(--border)] pt-12">
-          <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-tertiary)]">
-            05 / Technical Decisions
-          </h2>
+        {/* 05 / Technical Decisions */}
+        <section className="grid grid-cols-1 gap-6 py-10 md:grid-cols-[260px_1fr] md:gap-12">
+          <div>
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-tertiary)]">
+              05
+            </span>
+            <h2 className="mt-2 font-serif text-[1.625rem] font-normal tracking-[-0.015em] text-[var(--text-primary)]">
+              Technical Decisions
+            </h2>
+          </div>
 
-          <div className="mt-6 space-y-8">
+          <div className="space-y-8">
             {project.technicalDecisions.map((item) => (
               <div
                 key={item.decision}
@@ -241,12 +268,18 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           </div>
         </section>
 
-        {/* Engineering Highlights */}
-        <section className="border-t border-[var(--border)] pt-12">
-          <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-tertiary)]">
-            06 / Highlights
-          </h2>
-          <ul className="mt-5 space-y-3">
+        {/* 06 / Highlights */}
+        <section className="grid grid-cols-1 gap-6 py-10 md:grid-cols-[260px_1fr] md:gap-12">
+          <div>
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-tertiary)]">
+              06
+            </span>
+            <h2 className="mt-2 font-serif text-[1.625rem] font-normal tracking-[-0.015em] text-[var(--text-primary)]">
+              Highlights
+            </h2>
+          </div>
+
+          <ul className="space-y-3">
             {project.highlights.map((highlight) => (
               <li
                 key={highlight}
@@ -264,11 +297,17 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
         {/* Conditional Gallery when real screenshots exist */}
         {project.gallery.length > 0 && (
-          <section className="border-t border-[var(--border)] pt-12">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-tertiary)]">
-              07 / Screenshots
-            </h2>
-            <div className="mt-6 space-y-8">
+          <section className="grid grid-cols-1 gap-6 py-10 md:grid-cols-[260px_1fr] md:gap-12">
+            <div>
+              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-tertiary)]">
+                07
+              </span>
+              <h2 className="mt-2 font-serif text-[1.625rem] font-normal tracking-[-0.015em] text-[var(--text-primary)]">
+                Screenshots
+              </h2>
+            </div>
+
+            <div className="space-y-8">
               {project.gallery.map((item) => (
                 <figure key={item.src} data-cursor="view">
                   <div className="relative aspect-[16/9] w-full overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
@@ -276,7 +315,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                       src={item.src}
                       alt={item.alt}
                       fill
-                      sizes="(max-width: 780px) 100vw, 780px"
+                      sizes="(max-width: 1220px) 100vw, 900px"
                       className="object-cover"
                     />
                   </div>
@@ -290,11 +329,17 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         )}
 
         {/* What I Learned */}
-        <section className="border-t border-[var(--border)] pt-12">
-          <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-tertiary)]">
-            {project.gallery.length > 0 ? "08 / What I Learned" : "07 / What I Learned"}
-          </h2>
-          <p className="mt-4 text-[1.03125rem] leading-[1.8] text-[var(--text-secondary)]">
+        <section className="grid grid-cols-1 gap-6 py-10 md:grid-cols-[260px_1fr] md:gap-12">
+          <div>
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-tertiary)]">
+              {project.gallery.length > 0 ? "08" : "07"}
+            </span>
+            <h2 className="mt-2 font-serif text-[1.625rem] font-normal tracking-[-0.015em] text-[var(--text-primary)]">
+              What I Learned
+            </h2>
+          </div>
+
+          <p className="text-[1.03125rem] leading-[1.8] text-[var(--text-secondary)]">
             {project.learnings}
           </p>
         </section>
@@ -304,7 +349,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       {nextProject && (
         <nav
           aria-label="Next project"
-          className="mt-20 border-t border-[var(--border)] pt-10"
+          className="mt-10 border-t border-[var(--border)] pt-10"
         >
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-tertiary)]">
             Next Project
@@ -317,7 +362,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               <h3 className="font-serif text-[1.75rem] font-normal text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)] sm:text-[2.125rem]">
                 {nextProject.title}
               </h3>
-              <p className="mt-1 max-w-[54ch] text-[0.9375rem] text-[var(--text-secondary)]">
+              <p className="mt-1 text-[0.9375rem] text-[var(--text-secondary)]">
                 {nextProject.tagline}
               </p>
             </div>
