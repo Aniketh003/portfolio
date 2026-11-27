@@ -87,6 +87,21 @@ function isValidProject(entry: unknown): entry is Project {
     return false;
   }
 
+  for (const item of p.gallery) {
+    if (!item || typeof item !== "object") return false;
+    const g = item as Record<string, unknown>;
+    if (
+      typeof g.src !== "string" ||
+      g.src.trim().length === 0 ||
+      typeof g.alt !== "string" ||
+      g.alt.trim().length === 0 ||
+      typeof g.caption !== "string" ||
+      g.caption.trim().length === 0
+    ) {
+      return false;
+    }
+  }
+
   const arch = p.architecture as Record<string, unknown> | undefined;
   if (!arch || typeof arch.summary !== "string" || !Array.isArray(arch.layers)) {
     return false;

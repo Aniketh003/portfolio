@@ -10,6 +10,7 @@ import {
 } from "@/lib/projects";
 import { BackButton } from "@/components/BackButton";
 import { ProjectDiagram } from "@/components/ProjectDiagram";
+import { ProjectGallery } from "@/components/ProjectGallery";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -295,7 +296,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           </ul>
         </section>
 
-        {/* Conditional Gallery when real screenshots exist */}
+        {/* Interactive Image Gallery when real screenshots exist */}
         {project.gallery.length > 0 && (
           <section className="grid grid-cols-1 gap-6 py-10 md:grid-cols-[260px_1fr] md:gap-12">
             <div>
@@ -303,28 +304,18 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 07
               </span>
               <h2 className="mt-2 font-serif text-[1.625rem] font-normal tracking-[-0.015em] text-[var(--text-primary)]">
-                Screenshots
+                Gallery
               </h2>
+              <p className="mt-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--text-tertiary)]">
+                {project.gallery.length}{" "}
+                {project.gallery.length === 1 ? "capture" : "captures"}
+              </p>
             </div>
 
-            <div className="space-y-8">
-              {project.gallery.map((item) => (
-                <figure key={item.src} data-cursor="view">
-                  <div className="relative aspect-[16/9] w-full overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
-                    <Image
-                      src={item.src}
-                      alt={item.alt}
-                      fill
-                      sizes="(max-width: 1220px) 100vw, 900px"
-                      className="object-cover"
-                    />
-                  </div>
-                  <figcaption className="mt-2.5 font-serif text-[0.875rem] italic text-[var(--text-secondary)]">
-                    {item.caption}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
+            <ProjectGallery
+              items={project.gallery}
+              projectTitle={project.title}
+            />
           </section>
         )}
 

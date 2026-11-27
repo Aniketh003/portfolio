@@ -14,7 +14,8 @@ Built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4**, **n
 | Resume PDF file | `public/resume.pdf` |
 | Projects & case studies | `data/projects.json`, `lib/projects.ts` |
 | Project architecture SVG diagrams | `components/ProjectDiagram.tsx` |
-| Project cover images / schematics | `public/images/projects/` |
+| Project interactive image gallery & lightbox | `components/ProjectGallery.tsx` |
+| Project cover schematics & gallery screenshots | `public/images/projects/`, `public/images/projects/<slug>/` |
 | Work experience & multiple roles per company | `data/experience.ts`, `components/ExperienceTimeline.tsx` |
 | Tech stack chips & SVG icons | `data/skills.ts`, `components/TechIcon.tsx`, `components/SkillGroup.tsx` |
 | "Life outside the terminal" interests | `data/interests.ts`, `components/InterestVignette.tsx` |
@@ -49,10 +50,10 @@ Always use CSS variables instead of hardcoded theme colors:
 1. **No emojis** anywhere in UI chrome, headings, or copy.
 2. **No skill percentage bars**, oversized gradients, neon glows, or generic card grids.
 3. **Factual accuracy only**: Inspect source repositories before writing project case studies; never invent employment dates, metrics, or fabricated screenshots. Mark unlinked integrations honestly (e.g., `"pre-wired"`).
-4. **Server Components by default**: Only add `"use client"` when browser APIs, state, or event listeners require it (`CustomCursor`, `ThemeToggle`, `Navbar`, `SmoothScrollProvider`, `ScrollToTop`).
+4. **Server Components by default**: Only add `"use client"` when browser APIs, state, or event listeners require it (`CustomCursor`, `ThemeToggle`, `Navbar`, `SmoothScrollProvider`, `ScrollToTop`, `ProjectGallery`).
 5. **Custom Cursor Attributes**:
-   - `data-cursor="view"` → `VIEW ↗` (project rows, cards, showcase visuals — not the Hero Polaroid).
-   - `data-cursor-label="TEXT"` → custom label (e.g., `"DOWNLOAD"`, `"SEND"`, `"THEME"`, `"TOP ↑"`, `"OPEN ↗"`).
+   - `data-cursor="view"` → `VIEW ↗` (project rows, cards, showcase visuals, gallery thumbnails — not the Hero Polaroid).
+   - `data-cursor-label="TEXT"` → custom label (e.g., `"DOWNLOAD"`, `"SEND"`, `"THEME"`, `"TOP ↑"`, `"OPEN ↗"`, `"ZOOM"`, `"PREV"`, `"NEXT"`, `"CLOSE"`).
 6. **Respect `prefers-reduced-motion`**: Keep animations subtle and disable motion/smooth-scroll/circular-reveal when reduced motion is enabled.
 
 ---

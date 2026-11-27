@@ -19,7 +19,23 @@
     "liveUrl": null,
     "coverImage": "/images/projects/tripper-dash-cover.svg",
     "coverCaption": "System schematic: iOS cockpit and projection pipeline communicating with the Royal Enfield 526×300 TFT dome over UDP and the Tripper Pod over BLE.",
-    "gallery": [],
+    "gallery": [
+      {
+        "src": "/images/projects/tripper-dash/01-cockpit.jpeg",
+        "alt": "Tripper Dash iOS OLED cockpit showing the Royal Enfield Guerrilla 450 TFT dome preview, weather, odometer, elevation, wind, and media controls",
+        "caption": "OLED Cockpit: live 526×300 Guerrilla 450 TFT dome preview with custom wallpaper, weather, telemetry cards (odometer, elevation, wind), and Spotify/Apple Music controls."
+      },
+      {
+        "src": "/images/projects/tripper-dash/02-navigation.jpeg",
+        "alt": "Tripper Dash MapKit navigation screen showing calculated route, distance, ETA, turn count, and Start Live Navigation on Bike TFT button",
+        "caption": "MapKit turn-by-turn navigation: route preview, distance, ETA, and turn count with one-tap live projection to the motorcycle's TFT cluster."
+      },
+      {
+        "src": "/images/projects/tripper-dash/03-hardware-settings.jpeg",
+        "alt": "Tripper Dash hardware settings screen showing Guerrilla 450 TFT Wi-Fi AP IP target, local simulator toggle, Tripper Pod BLE scan, and H.264 video stream controls",
+        "caption": "Hardware & projection settings: direct Wi-Fi AP targeting (192.168.1.1) or local Mac simulator, CoreBluetooth Tripper Pod scanner, and 526×300 H.264 TFT video stream toggles."
+      }
+    ],
     "overview": "Tripper Dash began as a personal itch: my Royal Enfield Guerrilla 450 has a capable round TFT display built into the cockpit, yet the stock companion app felt closed, battery-hungry, and disconnected from how I actually ride and maintain the bike. Ported from OpenDash and expanded in native Swift and SwiftUI (iOS 17+), Tripper Dash replaces that black box with an open, responsive instrument hub — connecting directly to the motorcycle's Wi-Fi Access Point over BSD UDP sockets (or via CoreBluetooth to 350cc Tripper Pods) while giving the rider a clean OLED phone cockpit, MapKit turn-by-turn navigation, ride recording, and a multi-bike maintenance log.",
     "problem": "Motorcycle companion apps typically break in the subtle places that matter on a real ride: iOS suspends background sockets when you lock your phone or switch to Spotify, GPS noise inflates odometer readings while idling at red lights, and stock navigation overlays leave no room to customize what sits on the motorcycle's cluster. On the hardware side, talking to the Royal Enfield TFT requires speaking its binary K1G protocol, completing an RSA-1024 + AES-256-CBC handshake, maintaining a strict 1 Hz heartbeat, and projecting H.264 video framed specifically for the display's circular dome geometry.",
     "features": [
@@ -131,7 +147,33 @@
     "liveUrl": "https://progress-os-eight-blond.vercel.app",
     "coverImage": "/images/projects/progress-os-cover.svg",
     "coverCaption": "Architecture overview: local-first Dexie.js IndexedDB persistence and Zod validation with an optional NextAuth v5 + MongoDB synchronization layer.",
-    "gallery": [],
+    "gallery": [
+      {
+        "src": "/images/projects/progress-os/01-overview.png",
+        "alt": "Progress OS overview dashboard showing daily focus stats, today's focus, daily todos, and learning paths",
+        "caption": "Overview dashboard: daily focus metrics, quick-entry daily todos, and active learning paths loaded instantaneously from IndexedDB."
+      },
+      {
+        "src": "/images/projects/progress-os/02-roadmap.png",
+        "alt": "Progress OS AI Engineering 90 Days roadmap view showing week objectives, deliverables, and day cards",
+        "caption": "Structured roadmap view: the pre-seeded 13-week, 90-day AI Engineering curriculum organized by weekly objectives, deliverables, and daily micro-tasks."
+      },
+      {
+        "src": "/images/projects/progress-os/03-day-detail.png",
+        "alt": "Progress OS Day 1 slide-over detail drawer showing overview, key topics, objectives, and prioritized task checklist",
+        "caption": "Day detail drawer: topic tags, concrete objectives, and a priority-tagged task checklist with one-click day completion."
+      },
+      {
+        "src": "/images/projects/progress-os/04-workout.png",
+        "alt": "Progress OS workout planner showing weekly split selector, session progress, and exercise set and rest targets",
+        "caption": "Workout planner: weekly split switcher, live session progress bar, ordered exercise targets with rest intervals, and Zod-validated JSON import/export."
+      },
+      {
+        "src": "/images/projects/progress-os/05-command-palette.png",
+        "alt": "Progress OS global keyboard command palette opened with Cmd+K or Ctrl+K",
+        "caption": "Keyboard-first command palette (Cmd+K / Ctrl+K): instant navigation and search across roadmaps, days, tasks, analytics, and journal entries."
+      }
+    ],
     "overview": "Most productivity tools fall into one of two traps: generic todo lists that lose sight of multi-month learning goals, or heavy cloud workspaces that feel sluggish for quick daily check-ins. Progress OS was built to feel crisp and immediate — combining multi-week structured roadmaps, a focused 'My Day' backlog, a daily engineering journal, workout planning, and consistency analytics inside a local-first workspace that works before you ever sign in.",
     "problem": "Following a multi-month technical curriculum (like a 90-day AI Engineering roadmap) requires connecting high-level weekly deliverables down to daily objectives, concrete tasks, commit links, and reflections. Spreadsheets lack daily momentum and analytics, while cloud-only apps introduce latency and friction when you just want to open a tab, log 90 minutes of work, and check off a day.",
     "features": [

@@ -18,9 +18,13 @@ Never fabricate technical details, frameworks, or screenshots. Before writing th
 - Distinguish `"implemented"` features from `"pre-wired"` or `"planned"` ones.
 - Only list screenshots in `gallery` if real screenshot files exist under `public/images/projects/<slug>/`. Otherwise leave `"gallery": []` and create a clean schematic SVG cover.
 
-### 2. Add Cover Artwork (and Optional Inline Diagram)
+### 2. Add Cover Artwork, Optional Inline Diagram, and Image Gallery
 1. Create a `1600×900` dark editorial SVG schematic at `public/images/projects/<slug>-cover.svg` (matching the warm `#141210` / `#1E1B18` / `#7C92E8` palette of existing covers).
 2. *(Optional)* Add a theme-aware inline SVG architecture diagram case for `slug === "<slug>"` in `components/ProjectDiagram.tsx` using CSS variables (`var(--bg)`, `var(--surface)`, `var(--border)`, `var(--accent)`, `var(--text-primary)`, `var(--text-secondary)`).
+3. *(Recommended when a live UI or real device captures exist)* Add real screenshots (e.g., `16:9` desktop captures at `1440×810` or native portrait mobile screenshots, numbered `01-*.png`/`.jpeg`, `02-*`, etc.) under `public/images/projects/<slug>/` and list them in `gallery` in `data/projects.json`.
+   - Every project detail page (`/projects/[slug]`) renders `components/ProjectGallery.tsx` (featured stage with `object-contain` supporting both landscape and portrait captures without cropping, thumbnail strip, prev/next controls, and keyboard-accessible fullscreen lightbox) automatically whenever `gallery` has one or more entries.
+   - Each gallery entry requires non-empty `src`, `alt`, and `caption` strings (validated at build time by `lib/projects.ts`).
+   - Never fabricate screenshots; if no real UI/device captures exist yet, leave `"gallery": []`.
 
 ### 3. Add the Entry to `data/projects.json`
 `lib/projects.ts` validates every entry in `data/projects.json` at build time (`validateProjects()`). Ensure all required fields are present and the `slug` is unique and lowercase-hyphenated.
@@ -40,7 +44,13 @@ Template:
   "liveUrl": null,
   "coverImage": "/images/projects/my-project-cover.svg",
   "coverCaption": "System schematic: describe what the diagram shows honestly.",
-  "gallery": [],
+  "gallery": [
+    {
+      "src": "/images/projects/my-project/01-overview.png",
+      "alt": "Descriptive alt text for the screenshot",
+      "caption": "Concise editorial caption explaining what this screen demonstrates."
+    }
+  ],
   "overview": "Why this project exists and what it does.",
   "problem": "The concrete engineering or UX problem that motivated building it.",
   "features": [
