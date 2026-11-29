@@ -562,5 +562,267 @@ export function ProjectDiagram({ slug }: ProjectDiagramProps) {
     );
   }
 
+  if (slug === "recall") {
+    return (
+      <figure className="my-8 border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-7">
+        <svg
+          viewBox="0 0 880 270"
+          className="h-auto w-full"
+          role="img"
+          aria-label="Recall client-side WASM apkg parser, FSRS and Gemini AI pipeline, and MongoDB Atlas architecture diagram"
+        >
+          {/* Left: Study Client + Browser Parser */}
+          <rect
+            x="16"
+            y="24"
+            width="254"
+            height="222"
+            rx="8"
+            fill="var(--bg)"
+            stroke="var(--border)"
+            strokeWidth="1.25"
+          />
+          <text
+            x="36"
+            y="54"
+            fill="var(--accent)"
+            fontFamily="var(--font-mono)"
+            fontSize="10.5"
+            letterSpacing="1.8"
+          >
+            STUDY CLIENT
+          </text>
+          <text
+            x="36"
+            y="82"
+            fill="var(--text-primary)"
+            fontFamily="var(--font-serif)"
+            fontSize="20"
+          >
+            Browser + WASM
+          </text>
+          <line
+            x1="36"
+            y1="98"
+            x2="250"
+            y2="98"
+            stroke="var(--border)"
+            strokeWidth="1"
+          />
+          <text
+            x="36"
+            y="124"
+            fill="var(--text-secondary)"
+            fontFamily="var(--font-mono)"
+            fontSize="11"
+          >
+            Markdown · KaTeX · Cloze
+          </text>
+          <text
+            x="36"
+            y="150"
+            fill="var(--text-secondary)"
+            fontFamily="var(--font-mono)"
+            fontSize="11"
+          >
+            .apkg: fflate + fzstd + sql.js
+          </text>
+          <text
+            x="36"
+            y="176"
+            fill="var(--text-secondary)"
+            fontFamily="var(--font-mono)"
+            fontSize="11"
+          >
+            Canvas WebP diagram resize
+          </text>
+          <text
+            x="36"
+            y="208"
+            fill="var(--text-tertiary)"
+            fontFamily="var(--font-mono)"
+            fontSize="10.5"
+          >
+            Space · 1–4 · E · S · Cmd+K
+          </text>
+
+          {/* Arrow 1 */}
+          <line
+            x1="270"
+            y1="135"
+            x2="318"
+            y2="135"
+            stroke="var(--accent)"
+            strokeWidth="1.4"
+          />
+
+          {/* Center: Auth + FSRS + Gemini */}
+          <rect
+            x="318"
+            y="24"
+            width="254"
+            height="222"
+            rx="8"
+            fill="var(--bg)"
+            stroke="var(--accent)"
+            strokeOpacity="0.6"
+            strokeWidth="1.25"
+          />
+          <text
+            x="338"
+            y="54"
+            fill="var(--accent)"
+            fontFamily="var(--font-mono)"
+            fontSize="10.5"
+            letterSpacing="1.8"
+          >
+            NEXT.JS SERVER
+          </text>
+          <text
+            x="338"
+            y="82"
+            fill="var(--text-primary)"
+            fontFamily="var(--font-serif)"
+            fontSize="20"
+          >
+            FSRS + Gemini AI
+          </text>
+          <line
+            x1="338"
+            y1="98"
+            x2="552"
+            y2="98"
+            stroke="var(--border)"
+            strokeWidth="1"
+          />
+          <text
+            x="338"
+            y="124"
+            fill="var(--text-secondary)"
+            fontFamily="var(--font-mono)"
+            fontSize="11"
+          >
+            src/proxy.ts HMAC gate
+          </text>
+          <text
+            x="338"
+            y="150"
+            fill="var(--text-secondary)"
+            fontFamily="var(--font-mono)"
+            fontSize="11"
+          >
+            ts-fsrs (90% retention)
+          </text>
+          <text
+            x="338"
+            y="176"
+            fill="var(--text-secondary)"
+            fontFamily="var(--font-mono)"
+            fontSize="11"
+          >
+            Gemini 2.5 Flash (Topic/PDF)
+          </text>
+          <text
+            x="338"
+            y="208"
+            fill="var(--text-tertiary)"
+            fontFamily="var(--font-mono)"
+            fontSize="10.5"
+          >
+            Zod-validated API routes
+          </text>
+
+          {/* Arrow 2 */}
+          <line
+            x1="572"
+            y1="135"
+            x2="620"
+            y2="135"
+            stroke="var(--accent)"
+            strokeWidth="1.4"
+          />
+
+          {/* Right: MongoDB Atlas */}
+          <rect
+            x="620"
+            y="24"
+            width="244"
+            height="222"
+            rx="8"
+            fill="var(--bg)"
+            stroke="var(--border)"
+            strokeWidth="1.25"
+          />
+          <text
+            x="640"
+            y="54"
+            fill="var(--text-secondary)"
+            fontFamily="var(--font-mono)"
+            fontSize="10.5"
+            letterSpacing="1.8"
+          >
+            PERSISTENCE
+          </text>
+          <text
+            x="640"
+            y="82"
+            fill="var(--text-primary)"
+            fontFamily="var(--font-serif)"
+            fontSize="20"
+          >
+            MongoDB Atlas
+          </text>
+          <line
+            x1="640"
+            y1="98"
+            x2="844"
+            y2="98"
+            stroke="var(--border)"
+            strokeWidth="1"
+          />
+          <text
+            x="640"
+            y="124"
+            fill="var(--text-secondary)"
+            fontFamily="var(--font-mono)"
+            fontSize="11"
+          >
+            decks · cards · reviewLogs
+          </text>
+          <text
+            x="640"
+            y="150"
+            fill="var(--text-secondary)"
+            fontFamily="var(--font-mono)"
+            fontSize="11"
+          >
+            /api/study/batch
+          </text>
+          <text
+            x="640"
+            y="176"
+            fill="var(--text-secondary)"
+            fontFamily="var(--font-mono)"
+            fontSize="11"
+          >
+            /api/cards/[id]/review
+          </text>
+          <text
+            x="640"
+            y="208"
+            fill="var(--text-tertiary)"
+            fontFamily="var(--font-mono)"
+            fontSize="10.5"
+          >
+            maxPoolSize: 5 (M0 tuned)
+          </text>
+        </svg>
+        <figcaption className="mt-4 font-serif text-[0.875rem] italic text-[var(--text-secondary)]">
+          Browser-side WASM .apkg decoding and diagram compression offload heavy media work from serverless functions, leaving MongoDB Atlas and Gemini AI fast and lightweight.
+        </figcaption>
+      </figure>
+    );
+  }
+
   return null;
 }

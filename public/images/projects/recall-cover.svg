@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="rcBg" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#191613" />
+      <stop offset="100%" stop-color="#110F0D" />
+    </linearGradient>
+    <pattern id="rcGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#26221E" stroke-width="0.8" />
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#rcBg)" />
+  <rect width="1600" height="900" fill="url(#rcGrid)" />
+
+  <!-- Top editorial header bar -->
+  <text x="84" y="88" fill="#9C9589" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" letter-spacing="3.5">
+    SYSTEM ARCHITECTURE · RECALL (NEXT.JS 16 / FSRS / GEMINI AI / MONGODB ATLAS)
+  </text>
+  <line x1="84" y1="110" x2="1516" y2="110" stroke="#2A2622" stroke-width="1" />
+
+  <!-- Column 1: Keyboard-First Study Client -->
+  <rect x="84" y="168" width="430" height="584" rx="16" fill="#1E1B18" stroke="#2E2A25" stroke-width="1.5" />
+  <text x="116" y="212" fill="#7C92E8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2.5">
+    STUDY &amp; IMPORT CLIENT
+  </text>
+  <text x="116" y="252" fill="#E8E2D6" font-family="Georgia, serif" font-size="32">
+    Keyboard-First UI
+  </text>
+  <text x="116" y="284" fill="#9C9589" font-family="system-ui, sans-serif" font-size="16">
+    Next.js 16 · React 19 · PWA Thumb-Dock
+  </text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">
+    <rect x="116" y="324" width="366" height="84" rx="8" fill="#141210" stroke="#2A2622" />
+    <text x="136" y="356" fill="#E8E2D6">Deck Dashboard &amp; /study Mixer</text>
+    <text x="136" y="382" fill="#9C9589" font-size="12">Multi-deck shuffle · Cram Mode · Cmd+K</text>
+
+    <rect x="116" y="426" width="366" height="96" rx="8" fill="#141210" stroke="#2A2622" />
+    <text x="136" y="458" fill="#E8E2D6">Rich Card Renderer</text>
+    <text x="136" y="484" fill="#9C9589" font-size="12">Markdown · KaTeX · Highlight.js Code</text>
+    <text x="136" y="506" fill="#9C9589" font-size="12">{{c1::Cloze}} · Diagram Zoom Lightbox</text>
+
+    <rect x="116" y="540" width="366" height="104" rx="8" fill="#141210" stroke="#7C92E8" stroke-opacity="0.45" />
+    <text x="136" y="572" fill="#7C92E8">Browser .apkg WASM Parser</text>
+    <text x="136" y="598" fill="#E8E2D6" font-size="12">fflate + fzstd (.anki21b) + sql.js</text>
+    <text x="136" y="622" fill="#9C9589" font-size="12">Client Canvas WebP/JPEG compression</text>
+
+    <rect x="116" y="662" width="366" height="58" rx="8" fill="#141210" stroke="#2A2622" />
+    <text x="136" y="696" fill="#9C9589" font-size="12.5">Space Flip · 1–4 Rate · E Edit · S Shuffle</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="514" y1="460" x2="588" y2="460" stroke="#7C92E8" stroke-width="2" />
+  <polygon points="588,460 576,453 576,467" fill="#7C92E8" />
+  <polygon points="514,460 526,453 526,467" fill="#7C92E8" />
+
+  <!-- Column 2: Scheduling, AI & Auth -->
+  <rect x="588" y="168" width="424" height="584" rx="16" fill="#1E1B18" stroke="#7C92E8" stroke-opacity="0.55" stroke-width="1.5" />
+  <text x="620" y="212" fill="#7C92E8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2.5">
+    SCHEDULER, AUTH &amp; AI
+  </text>
+  <text x="620" y="252" fill="#E8E2D6" font-family="Georgia, serif" font-size="32">
+    FSRS + Gemini Studio
+  </text>
+  <text x="620" y="284" fill="#9C9589" font-family="system-ui, sans-serif" font-size="16">
+    ts-fsrs · @google/genai · src/proxy.ts
+  </text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">
+    <rect x="620" y="324" width="360" height="122" rx="10" fill="#141210" stroke="#2E2A25" />
+    <text x="642" y="356" fill="#7C92E8" font-size="12.5" letter-spacing="1.5">FSRS SCHEDULING ENGINE</text>
+    <line x1="642" y1="372" x2="958" y2="372" stroke="#2A2622" />
+    <text x="642" y="400" fill="#E8E2D6">90% target retention · fuzz enabled</text>
+    <text x="642" y="426" fill="#9C9589" font-size="12">Live Again / Hard / Good / Easy intervals</text>
+
+    <rect x="620" y="464" width="360" height="142" rx="10" fill="#141210" stroke="#2E2A25" />
+    <text x="642" y="496" fill="#7C92E8" font-size="12.5" letter-spacing="1.5">GEMINI 2.5 FLASH GENERATOR</text>
+    <line x1="642" y1="512" x2="958" y2="512" stroke="#2A2622" />
+    <text x="642" y="540" fill="#E8E2D6">Topic · Notes · 15 MB PDF Upload</text>
+    <text x="642" y="564" fill="#9C9589" font-size="12">5 Styles: Medical · Arch · CS · Exam</text>
+    <text x="642" y="588" fill="#9C9589" font-size="12">Zod-validated JSON + review drawer</text>
+
+    <rect x="620" y="624" width="360" height="96" rx="10" fill="#141210" stroke="#2E2A25" />
+    <text x="642" y="656" fill="#E8E2D6">HMAC-SHA256 Passcode Gate</text>
+    <text x="642" y="682" fill="#9C9589" font-size="12">HttpOnly cookie · Owner vs Guest roles</text>
+    <text x="642" y="704" fill="#767066" font-size="11.5">/api/health open · /api/ai/* owner-only</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="1012" y1="460" x2="1086" y2="460" stroke="#7C92E8" stroke-width="2" />
+  <polygon points="1086,460 1074,453 1074,467" fill="#7C92E8" />
+  <polygon points="1012,460 1024,453 1024,467" fill="#7C92E8" />
+
+  <!-- Column 3: MongoDB Atlas -->
+  <rect x="1086" y="168" width="430" height="584" rx="16" fill="#1E1B18" stroke="#2E2A25" stroke-width="1.5" />
+  <text x="1118" y="212" fill="#9C9589" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="2.5">
+    SERVERLESS DATA LAYER
+  </text>
+  <text x="1118" y="252" fill="#E8E2D6" font-family="Georgia, serif" font-size="32">
+    MongoDB Atlas
+  </text>
+  <text x="1118" y="284" fill="#9C9589" font-family="system-ui, sans-serif" font-size="16">
+    Official Driver · M0 Pool Tuning
+  </text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">
+    <rect x="1118" y="324" width="366" height="202" rx="10" fill="#141210" stroke="#2A2622" />
+    <text x="1140" y="358" fill="#7C92E8" font-size="12.5" letter-spacing="2">COLLECTIONS</text>
+    <line x1="1140" y1="374" x2="1462" y2="374" stroke="#2A2622" />
+    <text x="1140" y="406" fill="#E8E2D6">01  decks (accent, dailyNewLimit)</text>
+    <text x="1140" y="438" fill="#E8E2D6">02  cards (FSRS state, stability, due)</text>
+    <text x="1140" y="470" fill="#E8E2D6">03  reviewLogs (rating, durationMs)</text>
+    <text x="1140" y="502" fill="#E8E2D6">04  meta (auto starter deck seed)</text>
+
+    <rect x="1118" y="544" width="366" height="176" rx="10" fill="#141210" stroke="#2A2622" />
+    <text x="1140" y="578" fill="#E8E2D6">API Routes &amp; Pool Guards</text>
+    <text x="1140" y="608" fill="#7C92E8" font-size="12.5">POST /api/study/batch (max 50 UUIDs)</text>
+    <text x="1140" y="634" fill="#9C9589" font-size="12.5">POST /api/cards/[id]/review</text>
+    <text x="1140" y="660" fill="#9C9589" font-size="12.5">POST /api/ai/generate · /api/health</text>
+    <text x="1140" y="690" fill="#767066" font-size="11.5">maxPoolSize: 5 · minPoolSize: 0</text>
+  </g>
+
+  <!-- Footer legend -->
+  <line x1="84" y1="816" x2="1516" y2="816" stroke="#2A2622" stroke-width="1" />
+  <text x="84" y="848" fill="#767066" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" letter-spacing="2">
+    BUILT FOR CS, MEDICAL &amp; ARCHITECTURE STUDY — VERIFIED AGAINST SOURCE IN ANIKETH003/RECALL
+  </text>
+</svg>

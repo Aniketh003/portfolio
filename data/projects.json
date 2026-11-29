@@ -253,5 +253,106 @@
       "Unified personal workspace combining learning maps, daily tasks, reflection journals, workout tracking, and Recharts analytics."
     ],
     "learnings": "Designing a local-first system with an optional cloud sync layer taught me how valuable clear data boundaries are. Enforcing Zod schemas at both import time and API boundaries prevented subtle state corruption, while keeping IndexedDB as the primary read path kept the interface feeling fast regardless of network conditions."
+  },
+  {
+    "slug": "recall",
+    "title": "Recall",
+    "tagline": "A minimal, keyboard-first spaced-repetition flashcard studio powered by FSRS, client-side Anki .apkg parsing, MongoDB Atlas, and Gemini AI.",
+    "summary": "Built with Next.js 16, TypeScript, Tailwind CSS v4, ts-fsrs, and MongoDB Atlas — combining FSRS memory scheduling, Markdown/KaTeX/Cloze/diagram cards, browser-side SQLite + Zstd .apkg import, and Gemini 2.5 Flash card generation.",
+    "date": "2026",
+    "featured": true,
+    "tags": [
+      "Next.js 16",
+      "TypeScript",
+      "MongoDB Atlas",
+      "FSRS",
+      "Gemini AI",
+      "sql.js WASM",
+      "Tailwind CSS v4"
+    ],
+    "githubUrl": "https://github.com/Aniketh003/recall",
+    "liveUrl": "https://recall-theta-hazel.vercel.app",
+    "coverImage": "/images/projects/recall-cover.svg",
+    "coverCaption": "System schematic: keyboard-first study client and WASM .apkg parser connected to FSRS scheduling, Gemini AI generation, HMAC passcode auth, and MongoDB Atlas.",
+    "gallery": [],
+    "overview": "Recall is a focused spaced-repetition workspace built for CS, medical, and architecture students who want the scheduling rigor of Anki without the dated desktop interface. Powered by Next.js 16, MongoDB Atlas, the modern FSRS algorithm (ts-fsrs), and Gemini 2.5 Flash, it supports keyboard-driven review sessions, multi-deck mixing, inline cloze deletions, LaTeX math, syntax-highlighted code, zoomable diagrams, and zero-server client-side .apkg imports.",
+    "problem": "Traditional flashcard tools either lock modern spaced repetition behind clunky 2000s UIs or strip away power-user formats like Anki .apkg shared decks, Zstd-compressed .anki21b databases, inline cloze recall, math formulas, and high-resolution anatomy or structural diagrams. On the flip side, parsing 50 MB Anki media archives on a serverless function quickly hits payload limits and cold-start timeouts.",
+    "features": [
+      {
+        "title": "FSRS Spaced Repetition & Cram Mode",
+        "description": "Uses ts-fsrs (0.9 target retention, fuzz enabled, short-term steps) to calculate memory stability, difficulty, and live interval previews across Again, Hard, Good, and Easy ratings — with in-session re-queueing and unscheduled Cram Mode.",
+        "status": "implemented"
+      },
+      {
+        "title": "Client-Side Anki .apkg & Multi-Format Importer",
+        "description": "Unzips official Anki shared decks directly in the browser using fflate, decompresses Zstd .anki21b payloads via fzstd, queries the embedded SQLite database with sql.js WASM, and compresses extracted images to WebP/JPEG via Canvas — alongside .txt/.tsv, RFC-4180 .csv, .json, and custom-delimited pairs.",
+        "status": "implemented"
+      },
+      {
+        "title": "Rich Study Cards & Diagram Zoom",
+        "description": "Renders Markdown, GFM tables, highlight.js code blocks, KaTeX math, inline cloze masks ({{c1::answer::hint}}), and clipboard-pasted or uploaded diagrams inside an interactive zoom lightbox with adjustable study typography.",
+        "status": "implemented"
+      },
+      {
+        "title": "Gemini 2.5 Flash AI Flashcard Studio",
+        "description": "Generates Zod-validated flashcards from a Topic, pasted Notes, or uploaded PDFs (up to 15 MB) using @google/genai with five domain-tuned presets (Concise Recall, Medical/Clinical, Architecture/Design, Engineering/CS, Exam Q&A) and an interactive review drawer before saving.",
+        "status": "implemented"
+      },
+      {
+        "title": "Multi-Deck Mix & Shuffle + Keyboard Shortcuts",
+        "description": "Combines two or more decks in /study with source-deck badges, batch card hydration (/api/study/batch), mobile thumb-dock controls, PWA manifest support, and instant shortcuts (Space, 1–4, E, S, Esc, Cmd+K).",
+        "status": "implemented"
+      },
+      {
+        "title": "HMAC-SHA256 Passcode Gate (Owner & Guest)",
+        "description": "Protects pages and API routes via src/proxy.ts using Web Crypto HMAC-SHA256 HttpOnly cookies, supporting full Owner access and restricted Guest study mode (blocking /api/ai/*) while keeping /api/health open.",
+        "status": "implemented"
+      }
+    ],
+    "architecture": {
+      "summary": "A Next.js 16 App Router full-stack architecture that offloads heavy .apkg archive parsing and image compression to browser WASM/Canvas while keeping FSRS scheduling, Gemini AI generation, and MongoDB Atlas persistence lean behind Zod-validated route handlers.",
+      "layers": [
+        {
+          "name": "Study Client & Browser Importer (src/components/, src/lib/apkg-parser.ts)",
+          "detail": "DeckDashboard, StudySession, CardRenderer, and CommandPalette drive keyboard-first review. apkg-parser.ts runs fflate, fzstd, and sql.js WASM client-side and downscales embedded diagrams with image-compress.ts before upload."
+        },
+        {
+          "name": "FSRS Scheduling & AI Pipeline (src/lib/fsrs.ts, src/lib/gemini.ts)",
+          "detail": "ts-fsrs computes review intervals and card state transitions, while gemini.ts wraps @google/genai (gemini-2.5-flash) with style-specific prompts and strict Zod output validation."
+        },
+        {
+          "name": "Passcode Proxy & Route Handlers (src/proxy.ts, src/app/api/)",
+          "detail": "Web Crypto HMAC-SHA256 session verification gates pages and APIs with Owner/Guest roles across /api/decks, /api/cards, /api/study/batch, /api/ai/generate, and /api/stats."
+        },
+        {
+          "name": "MongoDB Atlas Store (src/lib/db/)",
+          "detail": "Official mongodb Node driver tuned for Vercel serverless + M0 free tier (maxPoolSize: 5, minPoolSize: 0) managing decks, cards, reviewLogs, and automatic starter-deck seeding."
+        }
+      ]
+    },
+    "technicalDecisions": [
+      {
+        "decision": "Parsing .apkg archives and compressing diagrams in the browser via WASM + Canvas",
+        "rationale": "Anki decks often bundle SQLite databases, Zstd-compressed .anki21b collections, and dozens of unoptimized images that would exceed serverless body limits and memory budgets.",
+        "tradeoff": "Requires serving public/sql-wasm.wasm alongside client JS bundles and handling browser memory carefully on very large decks."
+      },
+      {
+        "decision": "ts-fsrs (FSRS) over classic SM-2",
+        "rationale": "FSRS models memory stability and difficulty directly from review history, cutting redundant reviews for the same 90% target retention and providing transparent interval previews.",
+        "tradeoff": "Stores richer scheduling state (stability, difficulty, lapses, state, lastReview) on every card document."
+      },
+      {
+        "decision": "Serverless-tuned MongoDB pool limits + role-scoped HMAC passcode gate",
+        "rationale": "Capping maxPoolSize at 5 avoids exhausting Atlas M0 connection limits across concurrent Vercel functions, while Owner vs Guest passcodes let others study decks without exposing Gemini API quota.",
+        "tradeoff": "Passcode auth is intentionally single-workspace rather than multi-tenant user accounts."
+      }
+    ],
+    "highlights": [
+      "Full browser-side Anki .apkg and Zstd .anki21b deck import with sql.js WASM and automatic WebP diagram compression.",
+      "FSRS spaced-repetition scheduler with live interval previews, Cram Mode, and multi-deck /study mixing.",
+      "Gemini 2.5 Flash generation from topics, notes, or 15 MB PDFs across five domain presets with pre-save review.",
+      "Keyboard-first UX (Space, 1–4, E, S, Cmd+K) paired with Markdown, KaTeX, highlight.js, inline cloze, and zoomable diagrams."
+    ],
+    "learnings": "Moving heavy file parsing and image compression into browser WASM and Canvas turned out to be the cleanest way to keep Vercel serverless functions fast and cheap. Pairing FSRS scheduling with real multi-format card rendering also showed how much keyboard ergonomics and fast state transitions matter when you review hundreds of cards a week."
   }
 ]
