@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -11,6 +11,39 @@ export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const indicatorRef = useRef<HTMLSpanElement | null>(null);
+
+  const isActive = useCallback(
+    (href: string) => {
+      if (href === "/projects") {
+        return pathname === "/projects" || pathname.startsWith("/projects/");
+      }
+      if (href === "/about") {
+        return pathname === "/about";
+      }
+      return false;
+    },
+    [pathname]
+  );
+
+  const syncIndicator = useCallback(() => {
+    const indicator = indicatorRef.current;
+    if (!indicator) return;
+
+    const activeItem = siteConfig.nav.find((item) => isActive(item.href));
+    const activeEl = activeItem ? linkRefs.current[activeItem.href] : null;
+
+    if (!activeEl) {
+      indicator.style.opacity = "0";
+      return;
+    }
+
+    indicator.style.width = `${activeEl.offsetWidth}px`;
+    indicator.style.transform = `translate3d(${activeEl.offsetLeft}px, 0, 0)`;
+    indicator.style.opacity = "1";
+  }, [isActive]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -25,17 +58,13 @@ export function Navbar() {
     // Close mobile menu when route changes
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMobileOpen(false);
-  }, [pathname]);
+    syncIndicator();
+  }, [pathname, syncIndicator]);
 
-  const isActive = (href: string) => {
-    if (href === "/projects") {
-      return pathname === "/projects" || pathname.startsWith("/projects/");
-    }
-    if (href === "/about") {
-      return pathname === "/about";
-    }
-    return false;
-  };
+  useEffect(() => {
+    window.addEventListener("resize", syncIndicator, { passive: true });
+    return () => window.removeEventListener("resize", syncIndicator);
+  }, [syncIndicator]);
 
   return (
     <header
@@ -69,22 +98,36 @@ export function Navbar() {
 
         {/* Desktop navigation */}
         <nav aria-label="Primary navigation" className="hidden items-center gap-7 md:flex">
-          {siteConfig.nav.map((item) => {
-            const active = isActive(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`font-mono text-[11px] uppercase tracking-[0.16em] transition-colors duration-150 ${
-                  active
-                    ? "text-[var(--text-primary)] underline decoration-[var(--accent)] decoration-1 underline-offset-8"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
+          <div className="relative flex items-center gap-7">
+            {siteConfig.nav.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  ref={(el) => {
+                    linkRefs.current[item.href] = el;
+                  }}
+                  aria-current={active ? "page" : undefined}
+                  className={`relative py-1 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors duration-200 ${
+                    active
+                      ? "text-[var(--text-primary)]"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] after:absolute after:inset-x-0 after:bottom-0 after:h-[1px] after:origin-left after:scale-x-0 after:bg-[var(--text-primary)]/40 after:transition-transform after:duration-200 after:ease-[cubic-bezier(0.22,1,0.36,1)] hover:after:scale-x-100"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+
+            {/* Sliding active-page indicator */}
+            <span
+              ref={indicatorRef}
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-0 left-0 h-[1.5px] bg-[var(--accent)] opacity-0 transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            />
+          </div>
+
           <div className="ml-1 border-l border-[var(--border)] pl-4">
             <ThemeToggle />
           </div>
@@ -99,7 +142,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--text-primary)]"
+            className="pressable inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--text-primary)]"
           >
             {mobileOpen ? (
               <X className="h-[17px] w-[17px]" strokeWidth={1.6} aria-hidden="true" />
@@ -110,35 +153,55 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile menu drawer */}
-      {mobileOpen && (
-        <nav
-          id="mobile-navigation"
-          aria-label="Mobile navigation"
-          className="border-t border-[var(--border)] bg-[var(--bg)] px-5 py-5 sm:px-6 md:hidden"
-        >
-          <ul className="flex flex-col gap-4">
-            {siteConfig.nav.map((item) => {
-              const active = isActive(item.href);
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={`block font-mono text-xs uppercase tracking-[0.16em] transition-colors ${
-                      active
-                        ? "text-[var(--accent)]"
-                        : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+      {/* Animated mobile menu drawer */}
+      <div
+        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
+          mobileOpen
+            ? "grid-rows-[1fr] opacity-100"
+            : "pointer-events-none grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <nav
+            id="mobile-navigation"
+            aria-label="Mobile navigation"
+            aria-hidden={!mobileOpen}
+            className="border-t border-[var(--border)] bg-[var(--bg)] px-5 py-5 sm:px-6"
+          >
+            <ul className="flex flex-col gap-4">
+              {siteConfig.nav.map((item, idx) => {
+                const active = isActive(item.href);
+                return (
+                  <li
+                    key={item.href}
+                    style={
+                      mobileOpen ? { transitionDelay: `${idx * 45}ms` } : undefined
+                    }
+                    className={`transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      mobileOpen
+                        ? "translate-y-0 opacity-100"
+                        : "-translate-y-1.5 opacity-0"
                     }`}
                   >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-      )}
+                    <Link
+                      href={item.href}
+                      tabIndex={mobileOpen ? 0 : -1}
+                      onClick={() => setMobileOpen(false)}
+                      className={`block font-mono text-xs uppercase tracking-[0.16em] transition-colors ${
+                        active
+                          ? "text-[var(--accent)]"
+                          : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </div>
+      </div>
     </header>
   );
 }

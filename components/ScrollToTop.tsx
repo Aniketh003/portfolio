@@ -39,7 +39,7 @@ export function ScrollToTop() {
       aria-hidden={!visible}
       data-cursor-label="TOP ↑"
       style={{ boxShadow: "var(--polaroid-shadow)" }}
-      className={`group fixed bottom-6 right-6 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--accent)] bg-[var(--accent)] text-[var(--cursor-ink)] transition-all duration-200 hover:border-[var(--accent-hover)] hover:bg-[var(--accent-hover)] sm:bottom-8 sm:right-8 ${
+      className={`pressable group fixed bottom-6 right-6 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--accent)] bg-[var(--accent)] text-[var(--cursor-ink)] transition-all duration-200 hover:border-[var(--accent-hover)] hover:bg-[var(--accent-hover)] sm:bottom-8 sm:right-8 ${
         visible
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-2 opacity-0"

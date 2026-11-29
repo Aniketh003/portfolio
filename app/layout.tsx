@@ -7,6 +7,9 @@ import { CustomCursor } from "@/components/CustomCursor";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
+import { IntroPreloader } from "@/components/IntroPreloader";
+import { ScrollProgress } from "@/components/ScrollProgress";
+import { PageTransition } from "@/components/PageTransition";
 import "./globals.css";
 
 const newsreader = Newsreader({
@@ -79,6 +82,8 @@ export default function RootLayout({
           disableTransitionOnChange={false}
         >
           <SmoothScrollProvider>
+            <IntroPreloader />
+            <ScrollProgress />
             <CustomCursor />
             <a
               href="#main-content"
@@ -86,10 +91,15 @@ export default function RootLayout({
             >
               Skip to content
             </a>
-            <Navbar />
-            <main id="main-content" className="flex-1">
-              {children}
-            </main>
+            <div
+              className="relative z-10 flex min-h-screen flex-col border-b border-[var(--border)] bg-[var(--bg)]"
+              style={{ boxShadow: "var(--footer-curtain-shadow)" }}
+            >
+              <Navbar />
+              <main id="main-content" className="flex-1">
+                <PageTransition>{children}</PageTransition>
+              </main>
+            </div>
             <Footer />
             <ScrollToTop />
           </SmoothScrollProvider>

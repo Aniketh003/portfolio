@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getAllProjects } from "@/lib/projects";
 import { ProjectCard } from "@/components/ProjectCard";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -31,8 +32,10 @@ export default function ProjectsPage() {
       </header>
 
       <section aria-label="All projects" className="mt-4">
-        {projects.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
+        {projects.map((project, idx) => (
+          <Reveal key={project.slug} delayMs={idx * 80}>
+            <ProjectCard project={project} />
+          </Reveal>
         ))}
       </section>
     </div>

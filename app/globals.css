@@ -15,6 +15,13 @@
   --cursor-ink: #faf8f4;
   --tape: rgba(209, 200, 182, 0.58);
   --polaroid-shadow: 0 18px 40px -18px rgba(28, 26, 23, 0.16);
+  --footer-bg: #ebe4d5;
+  --footer-curtain-shadow: 0 28px 64px -18px rgba(28, 26, 23, 0.22);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-quart: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 220ms;
+  --dur-med: 520ms;
+  --dur-slow: 720ms;
 }
 
 .dark {
@@ -30,6 +37,8 @@
   --cursor-ink: #141210;
   --tape: rgba(182, 174, 158, 0.34);
   --polaroid-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.65);
+  --footer-bg: #0c0b09;
+  --footer-curtain-shadow: 0 32px 72px -18px rgba(0, 0, 0, 0.78);
 }
 
 @theme inline {
@@ -135,6 +144,17 @@ button:focus-visible {
   .editorial-cursor {
     display: none !important;
   }
+
+  .reveal-fade-up,
+  .reveal-clip,
+  .page-enter-stagger > *,
+  .finale-char {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
 }
 
 /* Custom Editorial Animated Cursor (desktop fine-pointer only) */
@@ -233,6 +253,17 @@ html.custom-cursor-active.custom-cursor-selecting * {
   .editorial-cursor {
     display: none !important;
   }
+
+  .reveal-fade-up,
+  .reveal-clip,
+  .page-enter-stagger > *,
+  .finale-char {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
 }
 
 /* Telegram-style Circular Theme Transition */
@@ -255,4 +286,173 @@ html.theme-transitioning *,
 html.theme-transitioning *::before,
 html.theme-transitioning *::after {
   transition: none !important;
+}
+
+/* Grand Finale Monumental Character Reveal */
+.finale-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 108%, 0);
+  transition:
+    opacity 620ms var(--ease-editorial),
+    transform 680ms var(--ease-editorial);
+  will-change: opacity, transform;
+}
+
+.finale-headline[data-revealed="true"] .finale-char {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Unified Editorial Motion System */
+.reveal-fade-up {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity var(--dur-med) var(--ease-editorial),
+    transform var(--dur-med) var(--ease-editorial);
+  will-change: opacity, transform;
+}
+
+.reveal-fade-up[data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-clip {
+  opacity: 0;
+  clip-path: inset(0 0 14% 0);
+  transform: scale(1.03);
+  transition:
+    opacity var(--dur-slow) var(--ease-editorial),
+    clip-path var(--dur-slow) var(--ease-editorial),
+    transform var(--dur-slow) var(--ease-editorial);
+  will-change: opacity, clip-path, transform;
+}
+
+.reveal-clip[data-revealed="true"] {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  transform: scale(1);
+}
+
+@keyframes introWordIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 110%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes introFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes introHairline {
+  from {
+    transform: scaleX(0);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.intro-word {
+  display: inline-block;
+  animation: introWordIn var(--dur-slow) var(--ease-editorial) both;
+}
+
+.intro-role {
+  animation: introFadeIn var(--dur-med) var(--ease-editorial) 280ms both;
+}
+
+.intro-hairline {
+  transform-origin: left center;
+  animation: introHairline 800ms var(--ease-editorial) 120ms both;
+}
+
+.intro-curtain {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 640ms var(--ease-editorial);
+  will-change: clip-path;
+}
+
+.intro-curtain[data-exiting="true"] {
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+}
+
+/* Route Transition Curtain & Incoming Stagger */
+.page-curtain {
+  clip-path: inset(100% 0 0 0);
+  pointer-events: none;
+  transition: clip-path 240ms var(--ease-editorial);
+  will-change: clip-path;
+}
+
+.page-curtain[data-phase="exiting"] {
+  clip-path: inset(0 0 0 0);
+  pointer-events: auto;
+}
+
+.page-curtain[data-phase="entering"] {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 420ms var(--ease-editorial);
+  pointer-events: none;
+}
+
+@keyframes pageChildIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.page-enter-stagger > * {
+  animation: pageChildIn 480ms var(--ease-editorial) both;
+}
+
+.page-enter-stagger > *:nth-child(1) {
+  animation-delay: 20ms;
+}
+.page-enter-stagger > *:nth-child(2) {
+  animation-delay: 60ms;
+}
+.page-enter-stagger > *:nth-child(3) {
+  animation-delay: 100ms;
+}
+.page-enter-stagger > *:nth-child(4) {
+  animation-delay: 140ms;
+}
+.page-enter-stagger > *:nth-child(n + 5) {
+  animation-delay: 180ms;
+}
+
+/* Tactile button/interactive press feedback */
+.pressable {
+  transition:
+    transform 160ms var(--ease-editorial),
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    background-color var(--dur-fast) ease;
+}
+
+.pressable:active {
+  transform: scale(0.98);
 }

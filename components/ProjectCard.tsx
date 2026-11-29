@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import type { Project } from "@/lib/projects";
+import { Reveal } from "@/components/Reveal";
 
 interface ProjectCardProps {
   project: Project;
@@ -91,21 +92,23 @@ export function ProjectCard({ project }: ProjectCardProps) {
           </div>
         </div>
 
-        <Link
-          href={`/projects/${project.slug}`}
-          data-cursor="view"
-          className="block overflow-hidden border border-[var(--border)] bg-[var(--surface)] transition-colors duration-200 hover:border-[var(--text-tertiary)]/50"
-        >
-          <div className="relative aspect-[16/9] w-full overflow-hidden">
-            <Image
-              src={project.coverImage}
-              alt={`${project.title} system schematic`}
-              fill
-              sizes="(max-width: 1024px) 100vw, 420px"
-              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-            />
-          </div>
-        </Link>
+        <Reveal variant="clip">
+          <Link
+            href={`/projects/${project.slug}`}
+            data-cursor="view"
+            className="block overflow-hidden border border-[var(--border)] bg-[var(--surface)] transition-colors duration-200 hover:border-[var(--text-tertiary)]/50"
+          >
+            <div className="relative aspect-[16/9] w-full overflow-hidden">
+              <Image
+                src={project.coverImage}
+                alt={`${project.title} system schematic`}
+                fill
+                sizes="(max-width: 1024px) 100vw, 420px"
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              />
+            </div>
+          </Link>
+        </Reveal>
       </div>
     </article>
   );
