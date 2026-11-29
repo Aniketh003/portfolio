@@ -274,7 +274,33 @@
     "liveUrl": "https://recall-theta-hazel.vercel.app",
     "coverImage": "/images/projects/recall-cover.svg",
     "coverCaption": "System schematic: keyboard-first study client and WASM .apkg parser connected to FSRS scheduling, Gemini AI generation, HMAC passcode auth, and MongoDB Atlas.",
-    "gallery": [],
+    "gallery": [
+      {
+        "src": "/images/projects/recall/01-dashboard.png",
+        "alt": "Recall FSRS workspace dashboard showing due cards, daily review goal, 12-week activity heatmap, and flashcard decks",
+        "caption": "FSRS Workspace dashboard: due card queue, daily review goal tracker, 12-week study activity heatmap, and deck library."
+      },
+      {
+        "src": "/images/projects/recall/02-deck-detail.png",
+        "alt": "Recall deck detail view showing Study Due, Cram All, Import, Export, and AI Cards actions alongside quick card entry",
+        "caption": "Deck detail view: one-click Study Due and Cram All modes, Anki .apkg / multi-format import, Gemini AI card generation, and quick-add composer."
+      },
+      {
+        "src": "/images/projects/recall/03-study-session.png",
+        "alt": "Recall FSRS study session showing card answer with tag chips and Again, Hard, Good, and Easy live interval preview buttons",
+        "caption": "Keyboard-first Study Mode: clean Answer reveal with prompt context, tags, and live FSRS interval previews (Again 1m, Hard 6m, Good 10m, Easy 6d)."
+      },
+      {
+        "src": "/images/projects/recall/04-ai-studio.png",
+        "alt": "Recall AI Studio slide-over drawer powered by Gemini with Topic, Paste Notes, and Upload PDF modes and five domain presets",
+        "caption": "Gemini AI Studio: generate cards from a Topic, pasted Notes, or 15 MB PDFs across five domain-tuned presets with pre-save review."
+      },
+      {
+        "src": "/images/projects/recall/05-command-palette.png",
+        "alt": "Recall global command palette (Cmd+K / Ctrl+K) showing quick actions for reviewing due cards, mixing decks, AI generation, and Anki import",
+        "caption": "Global Command Palette (Cmd+K / Ctrl+K): instant keyboard access to due reviews, multi-deck mixing, Gemini AI Studio, Anki .apkg import, and settings."
+      }
+    ],
     "overview": "Recall is a focused spaced-repetition workspace built for CS, medical, and architecture students who want the scheduling rigor of Anki without the dated desktop interface. Powered by Next.js 16, MongoDB Atlas, the modern FSRS algorithm (ts-fsrs), and Gemini 2.5 Flash, it supports keyboard-driven review sessions, multi-deck mixing, inline cloze deletions, LaTeX math, syntax-highlighted code, zoomable diagrams, and zero-server client-side .apkg imports.",
     "problem": "Traditional flashcard tools either lock modern spaced repetition behind clunky 2000s UIs or strip away power-user formats like Anki .apkg shared decks, Zstd-compressed .anki21b databases, inline cloze recall, math formulas, and high-resolution anatomy or structural diagrams. On the flip side, parsing 50 MB Anki media archives on a serverless function quickly hits payload limits and cold-start timeouts.",
     "features": [
