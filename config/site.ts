@@ -21,13 +21,11 @@ export const siteConfig = {
   resume: {
     label: "Download Resume",
     shortLabel: "Resume",
-    href: "/resume.pdf",
+    href: "https://drive.google.com/uc?export=download&id=12ooaDwHzOlj2GEh1kPeTip5QL6gHA0z2",
     downloadName: "Dathrao_Busavaly_Resume.pdf",
-    // Latest file in Google Drive: Dathrao_Busavaly_Updated.pdf (modified 2026-11-25)
-    // Currently private in Drive. If you enable "Anyone with the link (Viewer)" on this file
-    // and update it in-place via Drive "Manage versions", switch `href` to:
-    // "https://drive.google.com/uc?export=download&id=1Uyxv_ETlt87TkVT2vYU3sjfX0JnyRkui"
-    driveFileId: "1Uyxv_ETlt87TkVT2vYU3sjfX0JnyRkui",
+    // Live Google Drive file: Dathrao Busavale - Software Engineer Resume.pdf
+    // Shared as "Anyone with the link (Viewer)" so in-place Drive updates reflect automatically.
+    driveFileId: "12ooaDwHzOlj2GEh1kPeTip5QL6gHA0z2",
   },
   socials: {
     linkedin: "https://www.linkedin.com/in/aniketh03/",
