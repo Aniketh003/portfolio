@@ -3,7 +3,11 @@ export const siteConfig = {
   shortName: "Dathrao",
   role: "Full-Stack Software Engineer",
   location: "Hyderabad, India",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://anikethbusavale.dev",
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://anikethbusavale.dev"),
   description:
     "Personal portfolio of Dathrao Busavaly — Full-Stack Software Engineer working across web platforms, backend systems, AI-native software, and custom hardware-connected products.",
   status: {
