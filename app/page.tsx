@@ -42,7 +42,7 @@ export default function HomePage() {
               className="hero-enter mt-6 max-w-[56ch] text-[1.0625rem] leading-[1.7] text-[var(--text-secondary)]"
               style={{ animationDelay: "210ms" }}
             >
-              I&apos;m Aniketh, a Software Engineer at{" "}
+              I&apos;m Dathrao, a Software Engineer at{" "}
               <a
                 href="https://cdkglobal.com"
                 target="_blank"

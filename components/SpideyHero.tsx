@@ -320,17 +320,6 @@ export function SpideyHero({
       }
 
       const bucketMap = new Map<string, ColorBucket>();
-      const bluePrimary: ColorBucket = {
-        darkColor: "rgba(124, 146, 232, 0.78)",
-        lightColor: "rgba(79, 107, 237, 0.78)",
-        particles: [],
-      };
-      const blueHighlight: ColorBucket = {
-        darkColor: "rgba(151, 170, 240, 0.88)",
-        lightColor: "rgba(59, 86, 217, 0.88)",
-        particles: [],
-      };
-
       const size = stageSizeRef.current;
       const centerX = size * 0.5;
       const centerY = size * 0.48;
@@ -505,25 +494,11 @@ export function SpideyHero({
           bucket.particles.push(
             createAssembledParticle(nx, ny, baseRadius, hash1, hash2, 1)
           );
-
-          // Overlay sparse secondary-blue micro-particles on top of red mask areas
-          if (isRedMask && (hash2 % 100) < 35) {
-            const bx = ((hash2 % 100) / 100 - 0.5) * 2.2;
-            const by = ((hash1 % 100) / 100 - 0.5) * 2.2;
-            const bnx = clamp((x + bx) / SAMPLE_SIZE, 0, 1);
-            const bny = clamp((y + by) / SAMPLE_SIZE, 0, 1);
-            const blueRadius = 0.62 + sizeVar * 0.26;
-            const targetBucket =
-              (hash1 & 1) === 0 ? bluePrimary : blueHighlight;
-            targetBucket.particles.push(
-              createAssembledParticle(bnx, bny, blueRadius, hash1, hash2, 1.28)
-            );
-          }
         }
       }
 
       baseBuckets = Array.from(bucketMap.values());
-      blueLayerBuckets = [bluePrimary, blueHighlight];
+      blueLayerBuckets = [];
       drawFrame();
       setIsReady(true);
     };
@@ -761,13 +736,13 @@ export function SpideyHero({
   const activeMessage = QUIP_MESSAGES[Math.min(clickCount, 5)];
 
   return (
-    <div className="relative mx-auto flex w-full max-w-[560px] flex-col items-center sm:min-h-[385px] sm:justify-center lg:mx-0">
+    <div className="relative mx-auto flex w-full max-w-[560px] flex-col items-center sm:min-h-[324px] sm:justify-center">
       {/* Left-hand handwritten annotation (mobile top-left -> desktop left margin) */}
       <div
-        className="hero-enter pointer-events-none mb-1 flex -rotate-3 select-none flex-col items-start self-start pl-1 sm:absolute sm:left-0 sm:top-[20%] sm:z-20 sm:mb-0 sm:max-w-[138px] sm:-rotate-4 sm:items-end sm:self-auto sm:pl-0 sm:text-right xl:max-w-[148px]"
+        className="hero-enter pointer-events-none mb-1 flex -rotate-3 select-none flex-col items-start self-start pl-1 sm:absolute sm:left-0 sm:top-[20%] sm:z-20 sm:mb-0 sm:max-w-[126px] sm:-rotate-4 sm:items-end sm:self-auto sm:pl-0 sm:text-right xl:max-w-[136px]"
         style={{ animationDelay: "360ms" }}
       >
-        <span className="font-handwriting text-[1.45rem] font-medium leading-[1.05] tracking-[0.01em] text-[var(--accent)] sm:text-[1.55rem] xl:text-[1.68rem]">
+        <span className="font-handwriting text-[1.3rem] font-medium leading-[1.05] tracking-[0.01em] text-[var(--accent)] sm:text-[1.4rem]">
           {caption}
         </span>
         {/* Desktop curved arrow pointing toward Spider-Man's cheek */}
@@ -824,7 +799,7 @@ export function SpideyHero({
         onPointerUp={handleStagePointerUp}
         onPointerCancel={handleStagePointerLeave}
         onClick={handleStageClick}
-        className="relative aspect-square w-[300px] max-w-full select-none touch-manipulation sm:w-[355px] lg:w-[365px] xl:w-[405px]"
+        className="relative aspect-square w-[258px] max-w-full select-none touch-manipulation sm:w-[288px] xl:w-[310px]"
       >
         <canvas
           ref={canvasRef}
@@ -988,7 +963,7 @@ export function SpideyHero({
         }}
         data-cursor="dot"
         aria-live="polite"
-        className={`spidey-pill-rest hero-pill-enter relative mt-5 inline-flex max-w-[330px] items-center gap-2.5 rounded-full border-2 px-5 py-3 text-left font-sans text-[15px] font-semibold leading-snug tracking-[-0.01em] backdrop-blur-sm sm:absolute sm:right-0 sm:top-[58%] sm:z-20 sm:mt-0 sm:max-w-[252px] sm:px-5 sm:py-3 sm:text-[15.5px] xl:max-w-[280px] xl:px-6 xl:py-3.5 xl:text-[16px] ${
+        className={`spidey-pill-rest hero-pill-enter relative mt-4 inline-flex max-w-[300px] items-center gap-2 rounded-full border-2 px-4 py-2 text-left font-sans text-[13px] font-medium leading-snug tracking-[-0.01em] backdrop-blur-sm sm:absolute sm:-right-2 sm:top-[66%] sm:z-20 sm:mt-0 sm:max-w-[176px] sm:px-3.5 xl:-right-4 xl:max-w-[196px] ${
           copied
             ? "border-emerald-600 bg-emerald-500/15 text-emerald-800 shadow-[4px_5px_0px_rgba(16,185,129,0.35)] dark:border-emerald-400 dark:bg-emerald-500/20 dark:text-emerald-300 dark:shadow-[4px_5px_0px_rgba(52,211,153,0.3)]"
             : "border-[#1C1A17] bg-[#F9F5EC]/95 text-[#1C1A17] shadow-[4px_5px_0px_#1C1A17] dark:border-[#E8E2D6]/85 dark:bg-[#1E1B18]/95 dark:text-[#E8E2D6] dark:shadow-[4px_5px_0px_rgba(232,226,214,0.26)]"
