@@ -5,7 +5,7 @@ import { getFeaturedProjects } from "@/lib/projects";
 import { experienceData } from "@/data/experience";
 import { skillGroups } from "@/data/skills";
 import { interestsData } from "@/data/interests";
-import { PolaroidCard } from "@/components/PolaroidCard";
+import { SpideyHero } from "@/components/SpideyHero";
 import { SocialLinks } from "@/components/SocialLinks";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ProjectRow } from "@/components/ProjectRow";
@@ -14,7 +14,6 @@ import { SkillGroup } from "@/components/SkillGroup";
 import { InterestVignette } from "@/components/InterestVignette";
 import { Reveal } from "@/components/Reveal";
 import { Magnetic } from "@/components/Magnetic";
-import { ParallaxCard } from "@/components/ParallaxCard";
 
 export default function HomePage() {
   const featuredProjects = getFeaturedProjects();
@@ -23,7 +22,7 @@ export default function HomePage() {
     <div className="mx-auto max-w-[1220px] px-5 sm:px-6 lg:px-8">
       {/* Section 01 — Hero */}
       <section className="fade-in pb-14 pt-12 sm:pb-20 sm:pt-16">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.35fr_0.65fr] lg:gap-20">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-8 xl:grid-cols-[1.1fr_0.9fr] xl:gap-12">
           <div>
             <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-tertiary)]">
               Curious by default · Builder by choice · Engineer by profession
@@ -72,10 +71,8 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="hidden lg:flex lg:justify-end">
-            <ParallaxCard>
-              <PolaroidCard />
-            </ParallaxCard>
+          <div className="flex justify-center lg:justify-end">
+            <SpideyHero />
           </div>
         </div>
       </section>

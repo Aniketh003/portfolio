@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Newsreader, Inter, IBM_Plex_Mono } from "next/font/google";
+import { Newsreader, Inter, IBM_Plex_Mono, Caveat } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
@@ -31,6 +31,13 @@ const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-ibm-plex-mono",
+  display: "swap",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-caveat",
   display: "swap",
 });
 
@@ -72,7 +79,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${newsreader.variable} ${inter.variable} ${ibmPlexMono.variable}`}
+      className={`${newsreader.variable} ${inter.variable} ${ibmPlexMono.variable} ${caveat.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-[var(--bg)] text-[var(--text-primary)]">
         <ThemeProvider

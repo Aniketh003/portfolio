@@ -45,6 +45,7 @@
   --font-serif: var(--font-newsreader), Georgia, serif;
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-handwriting: var(--font-caveat), cursive;
 
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -455,4 +456,62 @@ html.theme-transitioning *::after {
 
 .pressable:active {
   transform: scale(0.98);
+}
+
+/* SpideyHero Spider-Sense & Quip Chip Animations */
+@keyframes spideySenseWiggle {
+  0%,
+  100% {
+    transform: rotate(-4deg) scale(0.96);
+  }
+  25% {
+    transform: rotate(4deg) scale(1.07);
+  }
+  50% {
+    transform: rotate(-3deg) scale(0.99);
+  }
+  75% {
+    transform: rotate(3.5deg) scale(1.05);
+  }
+}
+
+@keyframes spideyPillPop {
+  0% {
+    transform: scale(0.95) rotate(-4deg);
+  }
+  35% {
+    transform: scale(1.07) rotate(1.5deg);
+  }
+  70% {
+    transform: scale(0.99) rotate(-3.2deg);
+  }
+  100% {
+    transform: scale(1) rotate(-2deg);
+  }
+}
+
+.spidey-sense-wiggle {
+  animation: spideySenseWiggle 420ms ease-in-out infinite;
+}
+
+.spidey-pill-rest {
+  transform: rotate(-2deg);
+  transition:
+    transform 180ms var(--ease-editorial),
+    color 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.spidey-pill-rest:hover {
+  transform: rotate(-2deg) scale(1.02);
+}
+
+.spidey-pill-rest:active {
+  transform: rotate(-2deg) scale(0.98);
+}
+
+.spidey-pill-pop {
+  animation: spideyPillPop 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
