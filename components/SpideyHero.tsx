@@ -466,19 +466,19 @@ export function SpideyHero({
               : qb;
 
             const lightR = isNeutralBright
-              ? 250
+              ? 150
               : isEyeMidGray
                 ? qr
                 : isRedMask
                   ? Math.max(0, Math.round(qr * 0.96))
                   : Math.max(0, Math.round(qr * 0.92));
             const lightG = isNeutralBright
-              ? 248
+              ? 142
               : isEyeMidGray
                 ? qg
                 : Math.max(0, Math.round(qg * 0.88));
             const lightB = isNeutralBright
-              ? 244
+              ? 130
               : isEyeMidGray
                 ? qb
                 : Math.max(0, Math.round(qb * 0.88));
@@ -736,7 +736,7 @@ export function SpideyHero({
   const activeMessage = QUIP_MESSAGES[Math.min(clickCount, 5)];
 
   return (
-    <div className="relative mx-auto flex w-full max-w-[560px] flex-col items-center sm:min-h-[324px] sm:justify-center">
+    <div className="relative mx-auto flex w-full max-w-[560px] flex-col items-center sm:min-h-[280px] sm:justify-center">
       {/* Left-hand handwritten annotation (mobile top-left -> desktop left margin) */}
       <div
         className="hero-enter pointer-events-none mb-1 flex -rotate-3 select-none flex-col items-start self-start pl-1 sm:absolute sm:left-0 sm:top-[20%] sm:z-20 sm:mb-0 sm:max-w-[126px] sm:-rotate-4 sm:items-end sm:self-auto sm:pl-0 sm:text-right xl:max-w-[136px]"
@@ -799,7 +799,7 @@ export function SpideyHero({
         onPointerUp={handleStagePointerUp}
         onPointerCancel={handleStagePointerLeave}
         onClick={handleStageClick}
-        className="relative aspect-square w-[258px] max-w-full select-none touch-manipulation sm:w-[288px] xl:w-[310px]"
+        className="relative aspect-square w-[220px] max-w-full select-none touch-manipulation sm:w-[240px] xl:w-[262px]"
       >
         <canvas
           ref={canvasRef}
@@ -963,7 +963,7 @@ export function SpideyHero({
         }}
         data-cursor="dot"
         aria-live="polite"
-        className={`spidey-pill-rest hero-pill-enter relative mt-4 inline-flex max-w-[300px] items-center gap-2 rounded-full border-2 px-4 py-2 text-left font-sans text-[13px] font-medium leading-snug tracking-[-0.01em] backdrop-blur-sm sm:absolute sm:-right-2 sm:top-[66%] sm:z-20 sm:mt-0 sm:max-w-[176px] sm:px-3.5 xl:-right-4 xl:max-w-[196px] ${
+        className={`spidey-pill-rest hero-pill-enter relative mt-4 inline-flex max-w-[300px] items-center gap-2 rounded-full border-2 px-4 py-2 text-left font-sans text-[13px] font-medium leading-snug tracking-[-0.01em] backdrop-blur-sm sm:absolute sm:right-8 sm:top-[70%] sm:z-20 sm:mt-0 sm:max-w-[176px] sm:px-3.5 xl:right-12 xl:max-w-[190px] ${
           copied
             ? "border-emerald-600 bg-emerald-500/15 text-emerald-800 shadow-[4px_5px_0px_rgba(16,185,129,0.35)] dark:border-emerald-400 dark:bg-emerald-500/20 dark:text-emerald-300 dark:shadow-[4px_5px_0px_rgba(52,211,153,0.3)]"
             : "border-[#1C1A17] bg-[#F9F5EC]/95 text-[#1C1A17] shadow-[4px_5px_0px_#1C1A17] dark:border-[#E8E2D6]/85 dark:bg-[#1E1B18]/95 dark:text-[#E8E2D6] dark:shadow-[4px_5px_0px_rgba(232,226,214,0.26)]"
