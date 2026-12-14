@@ -21,18 +21,27 @@ export default function HomePage() {
   return (
     <div className="mx-auto max-w-[1220px] px-5 sm:px-6 lg:px-8">
       {/* Section 01 — Hero */}
-      <section className="fade-in pb-14 pt-12 sm:pb-20 sm:pt-16">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-8 xl:grid-cols-[1.1fr_0.9fr] xl:gap-12">
+      <section className="pb-14 pt-10 sm:pb-20 sm:pt-14">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.98fr_1.02fr] lg:gap-8 xl:grid-cols-[1.02fr_0.98fr] xl:gap-10">
           <div>
-            <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-tertiary)]">
+            <p
+              className="hero-enter mb-5 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-tertiary)]"
+              style={{ animationDelay: "40ms" }}
+            >
               Curious by default · Builder by choice · Engineer by profession
             </p>
 
-            <h1 className="font-serif text-[2.375rem] font-normal leading-[1.12] tracking-[-0.02em] text-[var(--text-primary)] sm:text-[3.25rem]">
+            <h1
+              className="hero-enter font-serif text-[2.375rem] font-normal leading-[1.12] tracking-[-0.02em] text-[var(--text-primary)] sm:text-[3.25rem]"
+              style={{ animationDelay: "120ms" }}
+            >
               Building things at the intersection of software, systems &amp; curiosity.
             </h1>
 
-            <p className="mt-6 max-w-[56ch] text-[1.0625rem] leading-[1.7] text-[var(--text-secondary)]">
+            <p
+              className="hero-enter mt-6 max-w-[56ch] text-[1.0625rem] leading-[1.7] text-[var(--text-secondary)]"
+              style={{ animationDelay: "210ms" }}
+            >
               I&apos;m Aniketh, a Software Engineer at{" "}
               <a
                 href="https://cdkglobal.com"
@@ -45,7 +54,10 @@ export default function HomePage() {
               . I build full-stack products, backend systems, and AI-powered applications.
             </p>
 
-            <p className="mt-3 max-w-[56ch] text-[1.0625rem] leading-[1.7] text-[var(--text-secondary)]">
+            <p
+              className="hero-enter mt-3 max-w-[56ch] text-[1.0625rem] leading-[1.7] text-[var(--text-secondary)]"
+              style={{ animationDelay: "290ms" }}
+            >
               Explore my{" "}
               <Link href="/projects" className="editorial-link">
                 Projects
@@ -66,7 +78,7 @@ export default function HomePage() {
               .
             </p>
 
-            <div className="mt-7">
+            <div className="hero-enter mt-7" style={{ animationDelay: "370ms" }}>
               <SocialLinks showResume />
             </div>
           </div>

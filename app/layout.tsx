@@ -7,7 +7,6 @@ import { CustomCursor } from "@/components/CustomCursor";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
-import { IntroPreloader } from "@/components/IntroPreloader";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { PageTransition } from "@/components/PageTransition";
 import "./globals.css";
@@ -89,7 +88,6 @@ export default function RootLayout({
           disableTransitionOnChange={false}
         >
           <SmoothScrollProvider>
-            <IntroPreloader />
             <ScrollProgress />
             <CustomCursor />
             <a

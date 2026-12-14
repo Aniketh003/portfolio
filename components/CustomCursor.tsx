@@ -28,6 +28,10 @@ function resolveCursorTarget(target: EventTarget | null): CursorTarget {
     return { mode: "hidden", label: "" };
   }
 
+  if (target.closest('[data-cursor="dot"]')) {
+    return { mode: "dot", label: "" };
+  }
+
   const labeled = target.closest<HTMLElement>("[data-cursor-label]");
   if (labeled) {
     const customLabel = labeled.dataset.cursorLabel?.trim();

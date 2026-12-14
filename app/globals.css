@@ -149,11 +149,17 @@ button:focus-visible {
   .reveal-fade-up,
   .reveal-clip,
   .page-enter-stagger > *,
-  .finale-char {
+  .finale-char,
+  .hero-enter {
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
     transition: none !important;
+    animation: none !important;
+  }
+
+  .hero-pill-enter {
+    opacity: 1 !important;
     animation: none !important;
   }
 }
@@ -337,10 +343,10 @@ html.theme-transitioning *::after {
   transform: scale(1);
 }
 
-@keyframes introWordIn {
+@keyframes heroEnter {
   from {
     opacity: 0;
-    transform: translate3d(0, 110%, 0);
+    transform: translate3d(0, 22px, 0);
   }
   to {
     opacity: 1;
@@ -348,51 +354,23 @@ html.theme-transitioning *::after {
   }
 }
 
-@keyframes introFadeIn {
+@keyframes heroPillEnter {
   from {
     opacity: 0;
-    transform: translate3d(0, 10px, 0);
+    transform: translate3d(0, 14px, 0) scale(0.92) rotate(-5deg);
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) scale(1) rotate(-2deg);
   }
 }
 
-@keyframes introHairline {
-  from {
-    transform: scaleX(0);
-    opacity: 0.4;
-  }
-  to {
-    transform: scaleX(1);
-    opacity: 1;
-  }
+.hero-enter {
+  animation: heroEnter 680ms var(--ease-editorial) both;
 }
 
-.intro-word {
-  display: inline-block;
-  animation: introWordIn var(--dur-slow) var(--ease-editorial) both;
-}
-
-.intro-role {
-  animation: introFadeIn var(--dur-med) var(--ease-editorial) 280ms both;
-}
-
-.intro-hairline {
-  transform-origin: left center;
-  animation: introHairline 800ms var(--ease-editorial) 120ms both;
-}
-
-.intro-curtain {
-  clip-path: inset(0 0 0 0);
-  transition: clip-path 640ms var(--ease-editorial);
-  will-change: clip-path;
-}
-
-.intro-curtain[data-exiting="true"] {
-  clip-path: inset(0 0 100% 0);
-  pointer-events: none;
+.hero-pill-enter {
+  animation: heroPillEnter 560ms var(--ease-editorial) 460ms both;
 }
 
 /* Route Transition Curtain & Incoming Stagger */
