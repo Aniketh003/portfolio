@@ -210,7 +210,7 @@ export function SpideyHero({
           const dispSq = dx * dx + dy * dy;
           const taper =
             dispSq > 16 ? Math.max(0.68, 1 - Math.sqrt(dispSq) * 0.008) : 1;
-          const radius = p.r * scaleFactor * taper;
+          const radius = p.r * scaleFactor * taper * (isDark ? 1 : 1.5);
           ctx.moveTo(p.x + radius, p.y);
           ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
         }
@@ -424,7 +424,7 @@ export function SpideyHero({
             if (!bucket) {
               bucket = {
                 darkColor: "rgb(6, 5, 5)",
-                lightColor: "rgb(24, 21, 19)",
+                lightColor: "rgb(14, 12, 11)",
                 particles: [],
               };
               bucketMap.set(key, bucket);
@@ -476,12 +476,12 @@ export function SpideyHero({
               ? 142
               : isEyeMidGray
                 ? qg
-                : Math.max(0, Math.round(qg * 0.88));
+                : Math.max(0, Math.round(qg * (isRedMask ? 0.6 : 0.88)));
             const lightB = isNeutralBright
               ? 130
               : isEyeMidGray
                 ? qb
-                : Math.max(0, Math.round(qb * 0.88));
+                : Math.max(0, Math.round(qb * (isRedMask ? 0.6 : 0.88)));
 
             bucket = {
               darkColor: `rgb(${darkR}, ${darkG}, ${darkB})`,

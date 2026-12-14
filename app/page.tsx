@@ -22,7 +22,7 @@ export default function HomePage() {
     <div className="mx-auto max-w-[1220px] px-5 sm:px-6 lg:px-8">
       {/* Section 01 — Hero */}
       <section className="pb-14 pt-10 sm:pb-20 sm:pt-14">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.98fr_1.02fr] lg:gap-8 xl:grid-cols-[1.02fr_0.98fr] xl:gap-10">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[3fr_2fr] lg:gap-8 xl:gap-10">
           <div>
             <p
               className="hero-enter mb-5 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-tertiary)]"
